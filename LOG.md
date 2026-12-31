@@ -72,3 +72,10 @@
 - Тесты: php artisan test --filter=T32CommentServiceTest — pass (8 тестов); php artisan test — pass (63 теста, 673 проверки); npm run build — успешно
 - Блокеры и решения: Добавлен lang/ru/comments.php (файл вне списка задачи) для русской локализации компонента.
 
+## [2026-12-31 05:00 UTC] TASK-T4.1 — Проекты: CRUD и участники
+- Статус: done
+- Сделано: Реализованы ProjectController (index/store/show/update/destroy + добавление/удаление участников), FormRequest-правила и обновлённая ProjectPolicy (создание/редактирование только super_admin/admin, добавление/удаление участников по иерархии canManage). При создании проекта транзакционно создаётся корневая папка (folderable=project, parent_id=null). Созданы Vue-страницы Projects/Index и Projects/Show с вкладками «Доски», «Файлы», «Участники».
+- Изменённые файлы: app/Policies/ProjectPolicy.php, app/Http/Controllers/Projects/ProjectController.php, app/Http/Requests/Projects/{StoreProjectRequest,UpdateProjectRequest,AddParticipantRequest}.php, resources/js/pages/Projects/{Index,Show}.vue, lang/ru/projects.php, routes/web.php, tests/Feature/Projects/T41ProjectsTest.php
+- Тесты: php artisan test --filter=T41ProjectsTest — pass (7 тестов, 104 проверки); php artisan test — pass (70 тестов, 777 проверок); npm run build — успешно
+- Блокеры и решения: Добавлен lang/ru/projects.php (вне списка задачи) для русской локализации; участники управляются по UserRole::canManage (совпадает с контрактом иерархии).
+

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Comments\CommentsController;
 use App\Http\Controllers\Files\FileController;
 use App\Http\Controllers\Profile\ProfileController;
+use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Users\UsersController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -32,4 +33,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/comments', [CommentsController::class, 'store'])->name('comments.store');
     Route::put('/comments/{comment}', [CommentsController::class, 'update'])->name('comments.update');
     Route::delete('/comments/{comment}', [CommentsController::class, 'destroy'])->name('comments.destroy');
+
+    Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+    Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
+    Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
+    Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
+    Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
+    Route::post('/projects/{project}/participants', [ProjectController::class, 'addParticipant'])->name('projects.participants.store');
+    Route::delete('/projects/{project}/participants/{user}', [ProjectController::class, 'removeParticipant'])->name('projects.participants.destroy');
 });
