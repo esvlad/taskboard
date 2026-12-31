@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Всплывающее уведомление.
+ * Всплывающее уведомление в правом верхнем углу.
  *
  * Props:
  * - show: boolean
@@ -28,18 +28,18 @@ const emit = defineEmits<{
     <Teleport to="body">
         <div
             v-if="show"
-            class="fixed right-4 bottom-4 z-50 flex max-w-sm items-start gap-3 rounded-lg border px-3 py-2 text-[13px] shadow-lg"
+            class="fixed top-4 right-4 z-[60] flex max-w-md items-start gap-3 rounded-lg border-2 px-4 py-3 text-[16px] shadow-lg"
             :class="{
-                'border-green-300 bg-green-50 text-green-900': type === 'success',
-                'border-red-300 bg-red-50 text-red-900': type === 'error',
-                'border-neutral-300 bg-white text-neutral-800': type === 'info',
+                'border-green-500 bg-green-100 text-green-900': type === 'success',
+                'border-red-500 bg-red-100 text-red-900': type === 'error',
+                'border-neutral-400 bg-white text-neutral-800': type === 'info',
             }"
             role="status"
         >
             <span class="flex-1">{{ message }}</span>
             <button
                 type="button"
-                class="text-neutral-500 hover:text-neutral-900"
+                class="text-neutral-600 hover:text-neutral-900"
                 aria-label="Закрыть"
                 @click="emit('close')"
             >

@@ -19,11 +19,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return auth()->check()
-        ? redirect()->route('dashboard')
+        ? redirect()->route('panel')
         : redirect()->route('login');
 })->name('home');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/panel', [DashboardController::class, 'index'])->name('panel');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -33,6 +34,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
     Route::post('/users', [UsersController::class, 'store'])->name('users.store');
+    Route::put('/users/{user}', [UsersController::class, 'update'])->name('users.update');
+    Route::delete('/users/{user}', [UsersController::class, 'destroy'])->name('users.destroy');
     Route::patch('/users/{user}/status', [UsersController::class, 'updateStatus'])->name('users.status.update');
 
     Route::post('/files', [FileController::class, 'store'])->name('files.store');

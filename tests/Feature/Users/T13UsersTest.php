@@ -14,12 +14,13 @@ test('admin creates user and new user can log in', function () {
     ]);
 
     $this->actingAs($admin)
+        ->from('/panel')
         ->post('/users', [
             'login' => 'new-employee',
             'password' => 'secret123',
             'role' => UserRole::Employee->value,
         ])
-        ->assertRedirect('/users')
+        ->assertRedirect('/panel')
         ->assertSessionHasNoErrors();
 
     $newUser = User::query()->where('login', 'new-employee')->first();
@@ -35,7 +36,7 @@ test('admin creates user and new user can log in', function () {
     $this->post('/login', [
         'login' => 'new-employee',
         'password' => 'secret123',
-    ])->assertRedirect('/dashboard');
+    ])->assertRedirect('/panel');
 
     $this->assertAuthenticatedAs($newUser);
 });

@@ -15,7 +15,7 @@ test('user logs in with login and password and is redirected to dashboard', func
         'password' => 'secret-pass',
     ]);
 
-    $response->assertRedirect('/dashboard');
+    $response->assertRedirect('/panel');
     $this->assertAuthenticatedAs($user);
 });
 
@@ -59,7 +59,7 @@ test('login updates last_login_at', function () {
     $this->post('/login', [
         'login' => $user->login,
         'password' => 'secret-pass',
-    ])->assertRedirect('/dashboard');
+    ])->assertRedirect('/panel');
 
     expect($user->fresh()->last_login_at)->not->toBeNull();
 });
@@ -75,7 +75,7 @@ test('remember me restores user after session expires', function () {
         'remember' => true,
     ]);
 
-    $response->assertRedirect('/dashboard');
+    $response->assertRedirect('/panel');
 
     $rememberCookie = collect($response->headers->getCookies())
         ->first(fn ($cookie) => str_starts_with($cookie->getName(), 'remember_web_'));

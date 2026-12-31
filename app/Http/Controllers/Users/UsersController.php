@@ -6,6 +6,7 @@ use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Users\CreateUserRequest;
+use App\Http\Requests\Users\UpdateUserRequest;
 use App\Http\Requests\Users\UpdateUserStatusRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -28,6 +29,7 @@ class UsersController extends Controller
             ->map(fn (User $user): array => [
                 'id' => $user->id,
                 'login' => $user->login,
+                'email' => $user->email ?? '',
                 'last_name' => $user->last_name,
                 'first_name' => $user->first_name,
                 'patronymic' => $user->patronymic,
@@ -60,6 +62,7 @@ class UsersController extends Controller
 
         User::query()->create([
             'login' => $validated['login'],
+            'email' => $validated['email'] ?? null,
             'password' => $validated['password'],
             'last_name' => $validated['last_name'] ?? '',
             'first_name' => $validated['first_name'] ?? '',
@@ -70,7 +73,40 @@ class UsersController extends Controller
             'registered_at' => now(),
         ]);
 
-        return redirect()->route('users.index')->with('success', __('users.created'));
+        return back()->with('success', __('users.created'));
+    }
+
+    public function update(UpdateUserRequest $request, User $user): RedirectResponse
+    {
+        Gate::authorize('update', $user);
+
+        $validated = $request->validated();
+
+        $attributes = [
+            'login' => $validated['login'],
+            'email' => $validated['email'] ?? null,
+            'role' => UserRole::from($validated['role']),
+        ];
+
+        if (! empty($validated['password'])) {
+            $attributes['password'] = $validated['password'];
+        }
+
+        $user->forceFill($attributes)->save();
+
+        return back()->with('success', __('users.updated'));
+    }
+
+    public function destroy(User $user): RedirectResponse
+    {
+        Gate::authorize('delete', $user);
+
+        $user->forceFill([
+            'status' => UserStatus::Deleted,
+            'remember_token' => null,
+        ])->save();
+
+        return back()->with('success', __('users.deleted'));
     }
 
     public function updateStatus(UpdateUserStatusRequest $request, User $user): RedirectResponse
@@ -92,13 +128,9 @@ class UsersController extends Controller
      */
     private function creatableRoles(User $actor): array
     {
-        $roles = match ($actor->role) {
-            UserRole::SuperAdmin => UserRole::cases(),
-            UserRole::Admin => [UserRole::Manager, UserRole::Employee, UserRole::Observer],
-            UserRole::Manager => [UserRole::Employee, UserRole::Observer],
-            default => [],
-        };
-
-        return array_map(fn (UserRole $role) => $role->value, $roles);
+        return array_map(
+            fn (UserRole $role) => $role->value,
+            $actor->role->managedRoles(),
+        );
     }
 }

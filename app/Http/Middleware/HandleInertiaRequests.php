@@ -43,9 +43,12 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'locale' => app()->getLocale(),
             'translations' => $this->translations(),
+            'flash' => [
+                'success' => fn () => $request->session()->get('success'),
+                'error' => fn () => $request->session()->get('error'),
+            ],
             'sidebarProjects' => $user
                 ? Project::query()
-                    ->whereHas('users', fn ($query) => $query->where('users.id', $user->id))
                     ->orderBy('id')
                     ->get()
                     ->map(fn (Project $project): array => [
@@ -59,6 +62,7 @@ class HandleInertiaRequests extends Middleware
                 'user' => $user ? [
                     'id' => $user->id,
                     'login' => $user->login,
+                    'email' => $user->email ?? '',
                     'last_name' => $user->last_name,
                     'first_name' => $user->first_name,
                     'patronymic' => $user->patronymic,

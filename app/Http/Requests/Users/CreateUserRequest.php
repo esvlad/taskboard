@@ -21,6 +21,7 @@ class CreateUserRequest extends FormRequest
     {
         return [
             'login' => ['required', 'string', 'max:255', Rule::unique('users', 'login')],
+            'email' => ['nullable', 'string', 'email', 'max:255', Rule::unique('users', 'email')],
             'password' => ['required', 'string', 'min:6', 'max:255'],
             'role' => ['required', Rule::in($this->creatableRoles())],
             'last_name' => ['nullable', 'string', 'max:255'],
@@ -37,13 +38,10 @@ class CreateUserRequest extends FormRequest
     {
         $role = $this->user()?->role;
 
-        $roles = match ($role) {
-            UserRole::SuperAdmin => UserRole::cases(),
-            UserRole::Admin => [UserRole::Manager, UserRole::Employee, UserRole::Observer],
-            UserRole::Manager => [UserRole::Employee, UserRole::Observer],
-            default => [],
-        };
+        if (! $role instanceof UserRole) {
+            return [];
+        }
 
-        return array_map(fn (UserRole $item) => $item->value, $roles);
+        return array_map(fn (UserRole $item) => $item->value, $role->managedRoles());
     }
 }

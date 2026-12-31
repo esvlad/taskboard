@@ -24,7 +24,7 @@ test('protected dashboard redirects guests to login', function () {
 test('authenticated user is redirected from home to dashboard', function () {
     $user = User::factory()->create();
 
-    $this->actingAs($user)->get('/')->assertRedirect('/dashboard');
+    $this->actingAs($user)->get('/')->assertRedirect('/panel');
     $this->actingAs($user)
         ->get('/dashboard')
         ->assertOk()

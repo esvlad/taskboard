@@ -32,12 +32,13 @@ test('full e2e scenario covers roles, project, board, cards, files, comments, ar
 
     $createUser = function (User $actor, string $login, string $role): User {
         $this->actingAs($actor)
+            ->from('/panel')
             ->post('/users', [
                 'login' => $login,
                 'password' => 'secret123',
                 'role' => $role,
             ])
-            ->assertRedirect('/users')
+            ->assertRedirect('/panel')
             ->assertSessionHasNoErrors();
 
         return User::query()->where('login', $login)->firstOrFail();

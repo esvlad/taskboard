@@ -275,8 +275,86 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     home.form = homeForm
 /**
+* @see \App\Http\Controllers\DashboardController::panel
+ * @see app/Http/Controllers/DashboardController.php:20
+ * @route '/panel'
+ */
+export const panel = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: panel.url(options),
+    method: 'get',
+})
+
+panel.definition = {
+    methods: ["get","head"],
+    url: '/panel',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\DashboardController::panel
+ * @see app/Http/Controllers/DashboardController.php:20
+ * @route '/panel'
+ */
+panel.url = (options?: RouteQueryOptions) => {
+    return panel.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\DashboardController::panel
+ * @see app/Http/Controllers/DashboardController.php:20
+ * @route '/panel'
+ */
+panel.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: panel.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\DashboardController::panel
+ * @see app/Http/Controllers/DashboardController.php:20
+ * @route '/panel'
+ */
+panel.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: panel.url(options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\DashboardController::panel
+ * @see app/Http/Controllers/DashboardController.php:20
+ * @route '/panel'
+ */
+    const panelForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: panel.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\DashboardController::panel
+ * @see app/Http/Controllers/DashboardController.php:20
+ * @route '/panel'
+ */
+        panelForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: panel.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\DashboardController::panel
+ * @see app/Http/Controllers/DashboardController.php:20
+ * @route '/panel'
+ */
+        panelForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: panel.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    panel.form = panelForm
+/**
 * @see \App\Http\Controllers\DashboardController::dashboard
- * @see app/Http/Controllers/DashboardController.php:18
+ * @see app/Http/Controllers/DashboardController.php:20
  * @route '/dashboard'
  */
 export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -291,7 +369,7 @@ dashboard.definition = {
 
 /**
 * @see \App\Http\Controllers\DashboardController::dashboard
- * @see app/Http/Controllers/DashboardController.php:18
+ * @see app/Http/Controllers/DashboardController.php:20
  * @route '/dashboard'
  */
 dashboard.url = (options?: RouteQueryOptions) => {
@@ -300,7 +378,7 @@ dashboard.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\DashboardController::dashboard
- * @see app/Http/Controllers/DashboardController.php:18
+ * @see app/Http/Controllers/DashboardController.php:20
  * @route '/dashboard'
  */
 dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -309,7 +387,7 @@ dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\DashboardController::dashboard
- * @see app/Http/Controllers/DashboardController.php:18
+ * @see app/Http/Controllers/DashboardController.php:20
  * @route '/dashboard'
  */
 dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -319,7 +397,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\DashboardController::dashboard
- * @see app/Http/Controllers/DashboardController.php:18
+ * @see app/Http/Controllers/DashboardController.php:20
  * @route '/dashboard'
  */
     const dashboardForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -329,7 +407,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\DashboardController::dashboard
- * @see app/Http/Controllers/DashboardController.php:18
+ * @see app/Http/Controllers/DashboardController.php:20
  * @route '/dashboard'
  */
         dashboardForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -338,7 +416,7 @@ dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\DashboardController::dashboard
- * @see app/Http/Controllers/DashboardController.php:18
+ * @see app/Http/Controllers/DashboardController.php:20
  * @route '/dashboard'
  */
         dashboardForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

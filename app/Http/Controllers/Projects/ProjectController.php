@@ -12,6 +12,7 @@ use App\Models\File;
 use App\Models\Folder;
 use App\Models\Project;
 use App\Models\User;
+use App\Services\FileService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -48,11 +49,16 @@ class ProjectController extends Controller
         ]);
     }
 
-    public function store(StoreProjectRequest $request): RedirectResponse
+    public function store(StoreProjectRequest $request, FileService $fileService): RedirectResponse
     {
         $validated = $request->validated();
+        $uploadedFiles = $request->file('files') ?? [];
 
-        $project = DB::transaction(function () use ($validated, $request): Project {
+        if (! is_array($uploadedFiles)) {
+            $uploadedFiles = [$uploadedFiles];
+        }
+
+        $project = DB::transaction(function () use ($validated, $request, $uploadedFiles, $fileService): Project {
             $project = Project::query()->create([
                 'name' => $validated['name'],
                 'description' => $validated['description'] ?? '',
@@ -65,6 +71,10 @@ class ProjectController extends Controller
                 'parent_id' => null,
                 'name' => $project->name,
             ]);
+
+            foreach ($uploadedFiles as $file) {
+                $fileService->attach($project, $file);
+            }
 
             return $project;
         });

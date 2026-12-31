@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Users\UsersController::update
- * @see app/Http/Controllers/Users/UsersController.php:76
+ * @see app/Http/Controllers/Users/UsersController.php:112
  * @route '/users/{user}/status'
  */
 export const update = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -16,7 +16,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Users\UsersController::update
- * @see app/Http/Controllers/Users/UsersController.php:76
+ * @see app/Http/Controllers/Users/UsersController.php:112
  * @route '/users/{user}/status'
  */
 update.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ update.url = (args: { user: number | { id: number } } | [user: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\Users\UsersController::update
- * @see app/Http/Controllers/Users/UsersController.php:76
+ * @see app/Http/Controllers/Users/UsersController.php:112
  * @route '/users/{user}/status'
  */
 update.patch = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -59,7 +59,7 @@ update.patch = (args: { user: number | { id: number } } | [user: number | { id: 
 
     /**
 * @see \App\Http\Controllers\Users\UsersController::update
- * @see app/Http/Controllers/Users/UsersController.php:76
+ * @see app/Http/Controllers/Users/UsersController.php:112
  * @route '/users/{user}/status'
  */
     const updateForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -74,7 +74,7 @@ update.patch = (args: { user: number | { id: number } } | [user: number | { id: 
 
             /**
 * @see \App\Http\Controllers\Users\UsersController::update
- * @see app/Http/Controllers/Users/UsersController.php:76
+ * @see app/Http/Controllers/Users/UsersController.php:112
  * @route '/users/{user}/status'
  */
         updateForm.patch = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

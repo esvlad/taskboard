@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\UserRole;
+use App\Enums\UserStatus;
 use App\Models\Board;
 use App\Models\Card;
 use App\Models\CardStatusHistory;
@@ -20,7 +22,6 @@ class DashboardController extends Controller
         $actor = $request->user();
 
         $projects = Project::query()
-            ->whereHas('users', fn ($query) => $query->where('users.id', $actor->id))
             ->orderBy('id')
             ->get();
 
@@ -135,12 +136,59 @@ class DashboardController extends Controller
             ])
             ->all();
 
+        $canManageUsers = in_array($actor->role, [UserRole::SuperAdmin, UserRole::Admin], true);
+
+        $usersPayload = [];
+        $roleOptions = [];
+        $roleValues = [];
+
+        if ($canManageUsers) {
+            $usersPayload = User::query()
+                ->withoutGlobalScope('not_deleted')
+                ->orderBy('id')
+                ->get()
+                ->map(function (User $user) use ($actor): array {
+                    $isDeleted = $user->status === UserStatus::Deleted;
+
+                    return [
+                        'id' => $user->id,
+                        'login' => $user->login,
+                        'email' => $user->email ?? '',
+                        'last_name' => $user->last_name,
+                        'first_name' => $user->first_name,
+                        'patronymic' => $user->patronymic,
+                        'full_name' => $this->userName($user),
+                        'role' => $user->role->value,
+                        'role_label' => __('common.role_'.$user->role->value),
+                        'status' => $user->status->value,
+                        'status_label' => __('common.status_'.$user->status->value),
+                        'is_deleted' => $isDeleted,
+                        'registered_at' => $user->registered_at?->toISOString(),
+                        'last_login_at' => $user->last_login_at?->toISOString(),
+                        'can_update' => ! $isDeleted && Gate::forUser($actor)->allows('update', $user),
+                        'can_delete' => ! $isDeleted && Gate::forUser($actor)->allows('delete', $user),
+                    ];
+                })
+                ->all();
+
+            $roleOptions = array_map(fn (UserRole $role): array => [
+                'value' => $role->value,
+                'label' => __('common.role_'.$role->value),
+            ], $actor->role->managedRoles());
+
+            $roleValues = array_column($roleOptions, 'value');
+        }
+
         return Inertia::render('Dashboard', [
             'projects' => $projectPayload,
             'recent_cards' => $recentCards,
             'activity' => $activity,
             'can_create_project' => Gate::forUser($actor)->allows('create', Project::class),
             'projects_index_url' => route('projects.index'),
+            'users' => $usersPayload,
+            'user_roles' => $roleOptions,
+            'roles' => $roleValues,
+            'can_manage_users' => $canManageUsers,
         ]);
     }
 

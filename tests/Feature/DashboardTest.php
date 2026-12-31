@@ -8,7 +8,7 @@ use App\Models\Project;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-test('dashboard returns only projects of the current user', function () {
+test('panel returns all projects to any user', function () {
     $employee = User::factory()->create(['role' => UserRole::Employee]);
     $other = User::factory()->create(['role' => UserRole::Manager]);
 
@@ -19,15 +19,17 @@ test('dashboard returns only projects of the current user', function () {
     $foreignProject->users()->attach($other->id);
 
     $this->actingAs($employee)
-        ->get('/dashboard')
+        ->get('/panel')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Dashboard')
-            ->has('projects', 1)
+            ->has('projects', 2)
             ->where('projects.0.id', $ownProject->id)
             ->where('projects.0.name', 'Свой проект')
-            ->has('sidebarProjects', 1)
+            ->where('projects.1.id', $foreignProject->id)
+            ->has('sidebarProjects', 2)
             ->where('sidebarProjects.0.id', $ownProject->id)
+            ->where('sidebarProjects.1.id', $foreignProject->id)
         );
 });
 
@@ -105,9 +107,7 @@ test('dashboard links point to existing routes', function () {
     $this->actingAs($employee)->get('/projects')->assertOk();
 });
 
-test('empty dashboard state for user without projects', function () {
-    Project::factory()->create();
-
+test('empty panel state when there are no projects', function () {
     $employee = User::factory()->create(['role' => UserRole::Employee]);
     $admin = User::factory()->create(['role' => UserRole::Admin]);
 

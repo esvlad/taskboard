@@ -6,4 +6,5 @@ enum UserStatus: string
 {
     case Active = 'active';
     case Blocked = 'blocked';
+    case Deleted = '-1';
 }

@@ -47,11 +47,18 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::authenticateUsing(function (Request $request): ?User {
             $user = User::query()
+                ->withoutGlobalScope('not_deleted')
                 ->where('login', $request->input('login'))
                 ->first();
 
             if (! $user || ! Hash::check((string) $request->input('password'), $user->password)) {
                 return null;
+            }
+
+            if ($user->status === UserStatus::Deleted) {
+                throw ValidationException::withMessages([
+                    'login' => ['Аккаунт удалён администратором'],
+                ]);
             }
 
             if ($user->status === UserStatus::Blocked) {

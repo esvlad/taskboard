@@ -71,9 +71,9 @@ const canManageUsers = computed(() =>
 
             <nav class="flex flex-col gap-0.5 p-2">
                 <Link
-                    href="/dashboard"
+                    href="/panel"
                     class="rounded px-2 py-1.5 hover:bg-neutral-800 hover:text-white"
-                    :class="page.url === '/dashboard' ? 'bg-neutral-800 text-white' : ''"
+                    :class="page.url === '/panel' || page.url === '/dashboard' ? 'bg-neutral-800 text-white' : ''"
                 >
                     {{ __('common.nav_dashboard') }}
                 </Link>

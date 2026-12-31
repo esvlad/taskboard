@@ -7,6 +7,7 @@ use App\Enums\UserStatus;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -17,6 +18,7 @@ use Illuminate\Support\Carbon;
 /**
  * @property int $id
  * @property string $login
+ * @property string|null $email
  * @property string $password
  * @property string $last_name
  * @property string $first_name
@@ -33,6 +35,7 @@ use Illuminate\Support\Carbon;
  */
 #[Fillable([
     'login',
+    'email',
     'password',
     'last_name',
     'first_name',
@@ -49,6 +52,16 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    /**
+     * Удалённые пользователи (статус -1) нигде не отображаются по умолчанию.
+     */
+    protected static function booted(): void
+    {
+        static::addGlobalScope('not_deleted', function (Builder $builder): void {
+            $builder->where('status', '!=', UserStatus::Deleted->value);
+        });
+    }
 
     /**
      * Get the attributes that should be cast.

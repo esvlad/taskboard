@@ -16,7 +16,7 @@ class UpdateLastSeen
         $user = $request->user();
 
         if ($user instanceof User) {
-            if ($user->status === UserStatus::Blocked) {
+            if (in_array($user->status, [UserStatus::Blocked, UserStatus::Deleted], true)) {
                 Auth::guard('web')->logout();
 
                 if ($request->hasSession()) {

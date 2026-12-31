@@ -37,5 +37,6 @@ return [
     'role_observer' => 'Наблюдатель',
     'status_active' => 'Активен',
     'status_blocked' => 'Заблокирован',
+    'status_-1' => 'Удалён',
     'color_picker_placeholder' => '#000000',
 ];
