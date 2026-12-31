@@ -48,4 +48,11 @@ return [
     'cancel' => 'Отменить',
     'close' => 'Закрыть',
     'observer_hidden' => 'Раздел файлов недоступен',
+    'archive_tab' => 'Архив',
+    'archive_title' => 'Архив файлов',
+    'archive_back' => 'К файлам проекта',
+    'archive_empty' => 'Архив пуст',
+    'archive_deleted_at' => 'Дата удаления',
+    'archive_restore' => 'Восстановить',
+    'archive_restored' => 'Файл восстановлен из архива',
 ];

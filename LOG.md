@@ -86,3 +86,10 @@
 - Тесты: php artisan test --filter=FilesTest — pass (6 тестов, 87 проверок); php artisan test — pass (76 тестов, 864 проверки); npm run build — успешно
 - Блокеры и решения: Файл при approve заявки помечается is_archived=true и мягко удаляется (deleted_at); архивный UI/восстановление — в T4.3. Изменены ProjectController и Show.vue для передачи/скрытия вкладки файлов наблюдателю; добавлен lang/ru/files.php.
 
+## [2026-12-31 06:05 UTC] TASK-T4.3 — Архив файлов
+- Статус: done
+- Сделано: FilePolicy дополнена методами viewArchive/restore (только admin/super_admin). Создан ArchiveController: список архивных файлов проекта (withTrashed, is_archived=true) с датой удаления и восстановление (is_archived=false, deleted_at=null). Добавлены маршруты projects.files.archive.index/restore, Vue-страница Projects/Files/Archive и ссылка «Архив» для admin/super_admin на странице файлов.
+- Изменённые файлы: app/Policies/FilePolicy.php, app/Http/Controllers/Projects/Files/ArchiveController.php, resources/js/pages/Projects/Files/Archive.vue, resources/js/pages/Projects/Files/Index.vue, app/Http/Controllers/Projects/Files/ProjectFilesController.php, lang/ru/files.php, routes/web.php, tests/Feature/Projects/ArchiveTest.php
+- Тесты: php artisan test --filter=ArchiveTest — pass (5 тестов, 103 проверки); php artisan test — pass (81 тест, 967 проверок); npm run build — успешно
+- Блокеры и решения: Восстановление использует withTrashed-поиск по id, так как мягко удалённые файлы не резолвятся стандартным route binding; доступ к архиву проверяется через FilePolicy.
+

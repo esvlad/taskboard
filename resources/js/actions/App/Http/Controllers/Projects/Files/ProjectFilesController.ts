@@ -103,7 +103,7 @@ index.head = (args: { project: number | { id: number } } | [project: number | { 
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::storeFolder
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:113
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:114
  * @route '/projects/{project}/files/folders'
  */
 export const storeFolder = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -118,7 +118,7 @@ storeFolder.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::storeFolder
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:113
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:114
  * @route '/projects/{project}/files/folders'
  */
 storeFolder.url = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -151,7 +151,7 @@ storeFolder.url = (args: { project: number | { id: number } } | [project: number
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::storeFolder
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:113
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:114
  * @route '/projects/{project}/files/folders'
  */
 storeFolder.post = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -161,7 +161,7 @@ storeFolder.post = (args: { project: number | { id: number } } | [project: numbe
 
     /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::storeFolder
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:113
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:114
  * @route '/projects/{project}/files/folders'
  */
     const storeFolderForm = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -171,7 +171,7 @@ storeFolder.post = (args: { project: number | { id: number } } | [project: numbe
 
             /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::storeFolder
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:113
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:114
  * @route '/projects/{project}/files/folders'
  */
         storeFolderForm.post = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -182,7 +182,7 @@ storeFolder.post = (args: { project: number | { id: number } } | [project: numbe
     storeFolder.form = storeFolderForm
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateFolder
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:139
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:140
  * @route '/projects/{project}/files/folders/{folder}'
  */
 export const updateFolder = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -197,7 +197,7 @@ updateFolder.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateFolder
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:139
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:140
  * @route '/projects/{project}/files/folders/{folder}'
  */
 updateFolder.url = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -227,7 +227,7 @@ updateFolder.url = (args: { project: number | { id: number }, folder: number | {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateFolder
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:139
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:140
  * @route '/projects/{project}/files/folders/{folder}'
  */
 updateFolder.put = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -237,7 +237,7 @@ updateFolder.put = (args: { project: number | { id: number }, folder: number | {
 
     /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateFolder
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:139
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:140
  * @route '/projects/{project}/files/folders/{folder}'
  */
     const updateFolderForm = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -252,7 +252,7 @@ updateFolder.put = (args: { project: number | { id: number }, folder: number | {
 
             /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateFolder
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:139
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:140
  * @route '/projects/{project}/files/folders/{folder}'
  */
         updateFolderForm.put = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -268,7 +268,7 @@ updateFolder.put = (args: { project: number | { id: number }, folder: number | {
     updateFolder.form = updateFolderForm
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateFolderPermissions
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:150
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:151
  * @route '/projects/{project}/files/folders/{folder}/permissions'
  */
 export const updateFolderPermissions = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -283,7 +283,7 @@ updateFolderPermissions.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateFolderPermissions
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:150
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:151
  * @route '/projects/{project}/files/folders/{folder}/permissions'
  */
 updateFolderPermissions.url = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -313,7 +313,7 @@ updateFolderPermissions.url = (args: { project: number | { id: number }, folder:
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateFolderPermissions
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:150
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:151
  * @route '/projects/{project}/files/folders/{folder}/permissions'
  */
 updateFolderPermissions.put = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -323,7 +323,7 @@ updateFolderPermissions.put = (args: { project: number | { id: number }, folder:
 
     /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateFolderPermissions
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:150
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:151
  * @route '/projects/{project}/files/folders/{folder}/permissions'
  */
     const updateFolderPermissionsForm = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -338,7 +338,7 @@ updateFolderPermissions.put = (args: { project: number | { id: number }, folder:
 
             /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateFolderPermissions
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:150
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:151
  * @route '/projects/{project}/files/folders/{folder}/permissions'
  */
         updateFolderPermissionsForm.put = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -354,7 +354,7 @@ updateFolderPermissions.put = (args: { project: number | { id: number }, folder:
     updateFolderPermissions.form = updateFolderPermissionsForm
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::upload
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:183
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:184
  * @route '/projects/{project}/files/upload'
  */
 export const upload = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -369,7 +369,7 @@ upload.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::upload
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:183
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:184
  * @route '/projects/{project}/files/upload'
  */
 upload.url = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -402,7 +402,7 @@ upload.url = (args: { project: number | { id: number } } | [project: number | { 
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::upload
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:183
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:184
  * @route '/projects/{project}/files/upload'
  */
 upload.post = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -412,7 +412,7 @@ upload.post = (args: { project: number | { id: number } } | [project: number | {
 
     /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::upload
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:183
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:184
  * @route '/projects/{project}/files/upload'
  */
     const uploadForm = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -422,7 +422,7 @@ upload.post = (args: { project: number | { id: number } } | [project: number | {
 
             /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::upload
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:183
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:184
  * @route '/projects/{project}/files/upload'
  */
         uploadForm.post = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -433,7 +433,7 @@ upload.post = (args: { project: number | { id: number } } | [project: number | {
     upload.form = uploadForm
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::storeDeletionRequest
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:197
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:198
  * @route '/projects/{project}/files/{file}/deletion-request'
  */
 export const storeDeletionRequest = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -448,7 +448,7 @@ storeDeletionRequest.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::storeDeletionRequest
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:197
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:198
  * @route '/projects/{project}/files/{file}/deletion-request'
  */
 storeDeletionRequest.url = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -478,7 +478,7 @@ storeDeletionRequest.url = (args: { project: number | { id: number }, file: numb
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::storeDeletionRequest
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:197
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:198
  * @route '/projects/{project}/files/{file}/deletion-request'
  */
 storeDeletionRequest.post = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -488,7 +488,7 @@ storeDeletionRequest.post = (args: { project: number | { id: number }, file: num
 
     /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::storeDeletionRequest
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:197
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:198
  * @route '/projects/{project}/files/{file}/deletion-request'
  */
     const storeDeletionRequestForm = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -498,7 +498,7 @@ storeDeletionRequest.post = (args: { project: number | { id: number }, file: num
 
             /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::storeDeletionRequest
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:197
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:198
  * @route '/projects/{project}/files/{file}/deletion-request'
  */
         storeDeletionRequestForm.post = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -509,7 +509,7 @@ storeDeletionRequest.post = (args: { project: number | { id: number }, file: num
     storeDeletionRequest.form = storeDeletionRequestForm
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateDeletionRequest
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:216
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:217
  * @route '/projects/{project}/files/deletion-requests/{deletionRequest}'
  */
 export const updateDeletionRequest = (args: { project: number | { id: number }, deletionRequest: number | { id: number } } | [project: number | { id: number }, deletionRequest: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -524,7 +524,7 @@ updateDeletionRequest.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateDeletionRequest
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:216
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:217
  * @route '/projects/{project}/files/deletion-requests/{deletionRequest}'
  */
 updateDeletionRequest.url = (args: { project: number | { id: number }, deletionRequest: number | { id: number } } | [project: number | { id: number }, deletionRequest: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -554,7 +554,7 @@ updateDeletionRequest.url = (args: { project: number | { id: number }, deletionR
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateDeletionRequest
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:216
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:217
  * @route '/projects/{project}/files/deletion-requests/{deletionRequest}'
  */
 updateDeletionRequest.patch = (args: { project: number | { id: number }, deletionRequest: number | { id: number } } | [project: number | { id: number }, deletionRequest: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -564,7 +564,7 @@ updateDeletionRequest.patch = (args: { project: number | { id: number }, deletio
 
     /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateDeletionRequest
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:216
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:217
  * @route '/projects/{project}/files/deletion-requests/{deletionRequest}'
  */
     const updateDeletionRequestForm = (args: { project: number | { id: number }, deletionRequest: number | { id: number } } | [project: number | { id: number }, deletionRequest: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -579,7 +579,7 @@ updateDeletionRequest.patch = (args: { project: number | { id: number }, deletio
 
             /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::updateDeletionRequest
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:216
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:217
  * @route '/projects/{project}/files/deletion-requests/{deletionRequest}'
  */
         updateDeletionRequestForm.patch = (args: { project: number | { id: number }, deletionRequest: number | { id: number } } | [project: number | { id: number }, deletionRequest: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -595,7 +595,7 @@ updateDeletionRequest.patch = (args: { project: number | { id: number }, deletio
     updateDeletionRequest.form = updateDeletionRequestForm
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::destroyFile
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:242
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:243
  * @route '/projects/{project}/files/{file}'
  */
 export const destroyFile = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -610,7 +610,7 @@ destroyFile.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::destroyFile
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:242
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:243
  * @route '/projects/{project}/files/{file}'
  */
 destroyFile.url = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -640,7 +640,7 @@ destroyFile.url = (args: { project: number | { id: number }, file: number | { id
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::destroyFile
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:242
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:243
  * @route '/projects/{project}/files/{file}'
  */
 destroyFile.delete = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -650,7 +650,7 @@ destroyFile.delete = (args: { project: number | { id: number }, file: number | {
 
     /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::destroyFile
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:242
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:243
  * @route '/projects/{project}/files/{file}'
  */
     const destroyFileForm = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -665,7 +665,7 @@ destroyFile.delete = (args: { project: number | { id: number }, file: number | {
 
             /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::destroyFile
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:242
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:243
  * @route '/projects/{project}/files/{file}'
  */
         destroyFileForm.delete = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

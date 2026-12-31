@@ -2,6 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
 import folders from './folders'
 import deletionRequests from './deletion-requests'
 import files from './files'
+import archive from './archive'
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::index
  * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:32
@@ -106,7 +107,7 @@ index.head = (args: { project: number | { id: number } } | [project: number | { 
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::upload
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:183
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:184
  * @route '/projects/{project}/files/upload'
  */
 export const upload = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -121,7 +122,7 @@ upload.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::upload
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:183
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:184
  * @route '/projects/{project}/files/upload'
  */
 upload.url = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -154,7 +155,7 @@ upload.url = (args: { project: number | { id: number } } | [project: number | { 
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::upload
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:183
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:184
  * @route '/projects/{project}/files/upload'
  */
 upload.post = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -164,7 +165,7 @@ upload.post = (args: { project: number | { id: number } } | [project: number | {
 
     /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::upload
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:183
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:184
  * @route '/projects/{project}/files/upload'
  */
     const uploadForm = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -174,7 +175,7 @@ upload.post = (args: { project: number | { id: number } } | [project: number | {
 
             /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::upload
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:183
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:184
  * @route '/projects/{project}/files/upload'
  */
         uploadForm.post = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -189,6 +190,7 @@ folders: Object.assign(folders, folders),
 upload: Object.assign(upload, upload),
 deletionRequests: Object.assign(deletionRequests, deletionRequests),
 files: Object.assign(files, files),
+archive: Object.assign(archive, archive),
 }
 
 export default filesNamespace

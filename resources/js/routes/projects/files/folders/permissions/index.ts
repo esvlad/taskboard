@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::update
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:150
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:151
  * @route '/projects/{project}/files/folders/{folder}/permissions'
  */
 export const update = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -16,7 +16,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::update
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:150
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:151
  * @route '/projects/{project}/files/folders/{folder}/permissions'
  */
 update.url = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -46,7 +46,7 @@ update.url = (args: { project: number | { id: number }, folder: number | { id: n
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::update
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:150
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:151
  * @route '/projects/{project}/files/folders/{folder}/permissions'
  */
 update.put = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -56,7 +56,7 @@ update.put = (args: { project: number | { id: number }, folder: number | { id: n
 
     /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::update
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:150
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:151
  * @route '/projects/{project}/files/folders/{folder}/permissions'
  */
     const updateForm = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -71,7 +71,7 @@ update.put = (args: { project: number | { id: number }, folder: number | { id: n
 
             /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::update
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:150
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:151
  * @route '/projects/{project}/files/folders/{folder}/permissions'
  */
         updateForm.put = (args: { project: number | { id: number }, folder: number | { id: number } } | [project: number | { id: number }, folder: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

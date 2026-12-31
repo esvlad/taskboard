@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::destroy
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:242
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:243
  * @route '/projects/{project}/files/{file}'
  */
 export const destroy = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -16,7 +16,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::destroy
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:242
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:243
  * @route '/projects/{project}/files/{file}'
  */
 destroy.url = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -46,7 +46,7 @@ destroy.url = (args: { project: number | { id: number }, file: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::destroy
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:242
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:243
  * @route '/projects/{project}/files/{file}'
  */
 destroy.delete = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -56,7 +56,7 @@ destroy.delete = (args: { project: number | { id: number }, file: number | { id:
 
     /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::destroy
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:242
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:243
  * @route '/projects/{project}/files/{file}'
  */
     const destroyForm = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -71,7 +71,7 @@ destroy.delete = (args: { project: number | { id: number }, file: number | { id:
 
             /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::destroy
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:242
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:243
  * @route '/projects/{project}/files/{file}'
  */
         destroyForm.delete = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

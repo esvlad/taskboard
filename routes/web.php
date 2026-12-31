@@ -3,6 +3,7 @@
 use App\Http\Controllers\Comments\CommentsController;
 use App\Http\Controllers\Files\FileController;
 use App\Http\Controllers\Profile\ProfileController;
+use App\Http\Controllers\Projects\Files\ArchiveController;
 use App\Http\Controllers\Projects\Files\ProjectFilesController;
 use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Users\UsersController;
@@ -51,4 +52,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/projects/{project}/files/{file}/deletion-request', [ProjectFilesController::class, 'storeDeletionRequest'])->name('projects.files.deletion-requests.store');
     Route::patch('/projects/{project}/files/deletion-requests/{deletionRequest}', [ProjectFilesController::class, 'updateDeletionRequest'])->name('projects.files.deletion-requests.update');
     Route::delete('/projects/{project}/files/{file}', [ProjectFilesController::class, 'destroyFile'])->name('projects.files.files.destroy');
+
+    Route::get('/projects/{project}/files/archive', [ArchiveController::class, 'index'])->name('projects.files.archive.index');
+    Route::patch('/projects/{project}/files/archive/{file}/restore', [ArchiveController::class, 'restore'])->name('projects.files.archive.restore');
 });

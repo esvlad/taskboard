@@ -107,6 +107,7 @@ class ProjectFilesController extends Controller
             'deletion_requests' => $deletionRequests,
             'can_manage_folders' => Gate::forUser($actor)->allows('create', [Folder::class, $project]),
             'can_manage_requests' => $canManageRequests,
+            'can_view_archive' => Gate::forUser($actor)->allows('viewArchive', File::class),
         ]);
     }
 

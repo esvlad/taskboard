@@ -63,6 +63,7 @@ const props = defineProps<{
     deletion_requests: DeletionRequestRow[];
     can_manage_folders: boolean;
     can_manage_requests: boolean;
+    can_view_archive: boolean;
 }>();
 
 const { __ } = useTranslations();
@@ -229,9 +230,18 @@ const deleteFile = (file: FileRow): void => {
                     <h2 class="text-sm font-semibold">{{ project.name }}</h2>
                     <p class="text-xs text-neutral-500">{{ __('files.title') }}</p>
                 </div>
-                <Link :href="`/projects/${project.id}`" class="text-xs text-blue-700 hover:underline">
-                    {{ __('files.back_to_project') }}
-                </Link>
+                <div class="flex items-center gap-3">
+                    <Link
+                        v-if="can_view_archive"
+                        :href="`/projects/${project.id}/files/archive`"
+                        class="text-xs text-blue-700 hover:underline"
+                    >
+                        {{ __('files.archive_tab') }}
+                    </Link>
+                    <Link :href="`/projects/${project.id}`" class="text-xs text-blue-700 hover:underline">
+                        {{ __('files.back_to_project') }}
+                    </Link>
+                </div>
             </div>
 
             <section class="rounded border border-neutral-200 bg-white p-4">

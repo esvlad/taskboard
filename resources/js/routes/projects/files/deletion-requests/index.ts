@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::store
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:197
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:198
  * @route '/projects/{project}/files/{file}/deletion-request'
  */
 export const store = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::store
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:197
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:198
  * @route '/projects/{project}/files/{file}/deletion-request'
  */
 store.url = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -46,7 +46,7 @@ store.url = (args: { project: number | { id: number }, file: number | { id: numb
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::store
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:197
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:198
  * @route '/projects/{project}/files/{file}/deletion-request'
  */
 store.post = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -56,7 +56,7 @@ store.post = (args: { project: number | { id: number }, file: number | { id: num
 
     /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::store
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:197
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:198
  * @route '/projects/{project}/files/{file}/deletion-request'
  */
     const storeForm = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -66,7 +66,7 @@ store.post = (args: { project: number | { id: number }, file: number | { id: num
 
             /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::store
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:197
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:198
  * @route '/projects/{project}/files/{file}/deletion-request'
  */
         storeForm.post = (args: { project: number | { id: number }, file: number | { id: number } } | [project: number | { id: number }, file: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -77,7 +77,7 @@ store.post = (args: { project: number | { id: number }, file: number | { id: num
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::update
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:216
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:217
  * @route '/projects/{project}/files/deletion-requests/{deletionRequest}'
  */
 export const update = (args: { project: number | { id: number }, deletionRequest: number | { id: number } } | [project: number | { id: number }, deletionRequest: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -92,7 +92,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::update
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:216
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:217
  * @route '/projects/{project}/files/deletion-requests/{deletionRequest}'
  */
 update.url = (args: { project: number | { id: number }, deletionRequest: number | { id: number } } | [project: number | { id: number }, deletionRequest: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -122,7 +122,7 @@ update.url = (args: { project: number | { id: number }, deletionRequest: number 
 
 /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::update
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:216
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:217
  * @route '/projects/{project}/files/deletion-requests/{deletionRequest}'
  */
 update.patch = (args: { project: number | { id: number }, deletionRequest: number | { id: number } } | [project: number | { id: number }, deletionRequest: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -132,7 +132,7 @@ update.patch = (args: { project: number | { id: number }, deletionRequest: numbe
 
     /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::update
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:216
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:217
  * @route '/projects/{project}/files/deletion-requests/{deletionRequest}'
  */
     const updateForm = (args: { project: number | { id: number }, deletionRequest: number | { id: number } } | [project: number | { id: number }, deletionRequest: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -147,7 +147,7 @@ update.patch = (args: { project: number | { id: number }, deletionRequest: numbe
 
             /**
 * @see \App\Http\Controllers\Projects\Files\ProjectFilesController::update
- * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:216
+ * @see app/Http/Controllers/Projects/Files/ProjectFilesController.php:217
  * @route '/projects/{project}/files/deletion-requests/{deletionRequest}'
  */
         updateForm.patch = (args: { project: number | { id: number }, deletionRequest: number | { id: number } } | [project: number | { id: number }, deletionRequest: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
