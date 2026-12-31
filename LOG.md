@@ -50,3 +50,10 @@
 - Изменённые файлы: app/Http/Middleware/UpdateLastSeen.php, app/Policies/UserPolicy.php, app/Http/Controllers/Users/UsersController.php, app/Http/Requests/Users/{CreateUserRequest,UpdateUserStatusRequest}.php, resources/js/pages/Users/Index.vue, lang/ru/users.php, routes/web.php, bootstrap/app.php, tests/Feature/Users/T13UsersTest.php
 - Тесты: php artisan test --filter=T13UsersTest — pass (6 тестов); php artisan test — pass (41 тест); npm run build — успешно
 - Блокеры и решения: Регистрация middleware выполнена в bootstrap/app.php (в Laravel 13 нет app/Http/Kernel.php); при блокировке сбрасывается remember_token.
+
+## [2026-12-31 03:45 UTC] TASK-T2.1 — Роли и политики: иерархия прав
+- Статус: done
+- Сделано: В UserRole добавлены managedRoles() и canManage(). Финализирован UserPolicy (управление по иерархии, супер-админ не редактируется и не удаляется никем). Добавлены политики BoardPolicy, StatusPolicy, CardPolicy, CommentPolicy, ProjectPolicy и FilePolicy (архив — только super_admin/admin); auto-discovery Laravel подключил их к моделям.
+- Изменённые файлы: app/Enums/UserRole.php, app/Policies/{UserPolicy,BoardPolicy,StatusPolicy,CardPolicy,CommentPolicy,ProjectPolicy,FilePolicy}.php, tests/Feature/Roles/T21RolesTest.php
+- Тесты: php artisan test --filter=T21RolesTest — pass (7 тестов, 222 проверки); php artisan test — pass (48 тестов, 587 проверок)
+- Блокеры и решения: Модульные политики реализованы по справочной матрице из контракта; уточнения прав проекта/файлов — в задачах T4+.
