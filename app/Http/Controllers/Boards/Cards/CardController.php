@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Boards\Cards;
 
+use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Boards\Cards\MoveCardRequest;
 use App\Http\Requests\Boards\Cards\ReorderCardsRequest;
@@ -13,6 +14,7 @@ use App\Models\CardStatusHistory;
 use App\Models\Checklist;
 use App\Models\ChecklistItem;
 use App\Models\Status;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -39,7 +41,13 @@ class CardController extends Controller
         $statusIds = $statuses->pluck('id')->all();
 
         $cardsByStatus = Card::query()
-            ->with(['checklists.items'])
+            ->with([
+                'checklists.items',
+                'assignee',
+                'statusHistory.fromStatus',
+                'statusHistory.toStatus',
+                'statusHistory.user',
+            ])
             ->where('board_id', $board->id)
             ->whereIn('status_id', $statusIds === [] ? [0] : $statusIds)
             ->orderBy('position')
@@ -62,6 +70,30 @@ class CardController extends Controller
                     'description' => $card->description,
                     'status_id' => $card->status_id,
                     'position' => $card->position,
+                    'assignee_id' => $card->assignee_id,
+                    'assignee_name' => $card->assignee
+                        ? trim($card->assignee->last_name.' '.$card->assignee->first_name.' '.$card->assignee->patronymic)
+                        : '',
+                    'due_date' => $card->due_date?->toISOString(),
+                    'started_at' => $card->started_at?->toISOString(),
+                    'closed_at' => $card->closed_at?->toISOString(),
+                    'spent_seconds' => $card->spent_seconds,
+                    'status_history' => $card->statusHistory
+                        ->sortBy('id')
+                        ->map(fn (CardStatusHistory $history): array => [
+                            'id' => $history->id,
+                            'from_status_id' => $history->from_status_id,
+                            'from_status_name' => $history->fromStatus?->name,
+                            'to_status_id' => $history->to_status_id,
+                            'to_status_name' => $history->toStatus?->name,
+                            'user_id' => $history->user_id,
+                            'user_name' => $history->user
+                                ? trim($history->user->last_name.' '.$history->user->first_name.' '.$history->user->patronymic)
+                                : '',
+                            'changed_at' => $history->changed_at?->toISOString(),
+                        ])
+                        ->values()
+                        ->all(),
                     'checklists' => $card->checklists
                         ->sortBy('id')
                         ->map(fn (Checklist $checklist): array => [
@@ -90,6 +122,21 @@ class CardController extends Controller
                 ->all(),
         ])->all();
 
+        $canAssign = in_array($actor->role, [UserRole::SuperAdmin, UserRole::Admin, UserRole::Manager], true);
+
+        $assignees = $canAssign
+            ? User::query()
+                ->orderBy('id')
+                ->get()
+                ->map(fn (User $user): array => [
+                    'id' => $user->id,
+                    'login' => $user->login,
+                    'full_name' => trim($user->last_name.' '.$user->first_name.' '.$user->patronymic),
+                    'role_label' => __('common.role_'.$user->role->value),
+                ])
+                ->all()
+            : [];
+
         return Inertia::render('Boards/Board', [
             'board' => [
                 'id' => $board->id,
@@ -100,6 +147,8 @@ class CardController extends Controller
                 ],
             ],
             'statuses' => $statusPayload,
+            'assignees' => $assignees,
+            'can_assign' => $canAssign,
             'can_manage' => Gate::forUser($actor)->allows('manage', [Card::class, $board]),
         ]);
     }

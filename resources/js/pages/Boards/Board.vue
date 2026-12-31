@@ -8,6 +8,7 @@ import ChecklistSection from '@/Components/ChecklistSection.vue';
 import Input from '@/Components/Input.vue';
 import Modal from '@/Components/Modal.vue';
 import Select from '@/Components/Select.vue';
+import TaskFields from '@/Components/TaskFields.vue';
 import Textarea from '@/Components/Textarea.vue';
 import { useTranslations } from '@/lib/i18n';
 
@@ -28,6 +29,24 @@ type ChecklistData = {
     items: ChecklistItemData[];
 };
 
+type HistoryItem = {
+    id: number;
+    from_status_id: number | null;
+    from_status_name: string | null;
+    to_status_id: number;
+    to_status_name: string;
+    user_id: number;
+    user_name: string;
+    changed_at: string | null;
+};
+
+type AssigneeOption = {
+    id: number;
+    login: string;
+    full_name: string;
+    role_label: string;
+};
+
 type CardRow = {
     id: number;
     type: 'task' | 'note';
@@ -35,6 +54,13 @@ type CardRow = {
     description: string;
     status_id: number;
     position: number;
+    assignee_id: number | null;
+    assignee_name: string;
+    due_date: string | null;
+    started_at: string | null;
+    closed_at: string | null;
+    spent_seconds: number;
+    status_history: HistoryItem[];
     checklists?: ChecklistData[];
 };
 
@@ -56,6 +82,8 @@ const props = defineProps<{
         settings: { employees_can_manage_cards: boolean };
     };
     statuses: StatusColumn[];
+    assignees: AssigneeOption[];
+    can_assign: boolean;
     can_manage: boolean;
 }>();
 
@@ -389,6 +417,16 @@ const onColumnDrop = (targetStatus: StatusColumn): void => {
                     :rows="3"
                 />
             </form>
+
+            <TaskFields
+                v-if="editCard && editCard.type === 'task'"
+                :board-id="board.id"
+                :card-id="editCard.id"
+                :card="editCard"
+                :assignees="assignees"
+                :can-manage="can_manage"
+                :can-assign="can_assign"
+            />
 
             <ChecklistSection
                 v-if="editCard"

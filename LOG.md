@@ -121,3 +121,10 @@
 - Тесты: php artisan test --filter=T72ChecklistsTest — pass (5 тестов, 70 проверок); php artisan test — pass (105 тестов, 1370 проверок); npm run build — успешно
 - Блокеры и решения: Маршруты чек-листов (boards.cards.checklists.*) добавлены в routes/web.php вне списка задачи; интеграция секции в Board.vue и выдача checklists в CardController также вне списка, но необходимы для UI и теста прогресса.
 
+## [2026-12-31 09:30 UTC] TASK-T7.3 — Задачи: ответственный, сроки, время
+- Статус: done
+- Сделано: Реализован TaskFieldsController и TaskUpdateRequest: обновление assignee_id (только manager/admin/super_admin, employee/observer — 403) и due_date; start/stop/close с заполнением started_at, суммированием spent_seconds (в том числе при нескольких стартах) и закрытием closed_at; замена ответственного не меняет остальные поля; endpoints запрещены для type=note. В CardController в данные канбана добавлены поля задачи, история перемещений (status_history по card_status_history с названиями статусов и автором), список ответственных и флаг can_assign. Создан компонент TaskFields.vue (назначение ответственного, срок, таймер с накоплением, старт/стоп/закрытие, timeline) и подключён в модальное окно задачи; lang/ru/tasks.php.
+- Изменённые файлы: app/Http/Controllers/Cards/TaskFieldsController.php, app/Http/Requests/Cards/TaskUpdateRequest.php, app/Http/Controllers/Boards/Cards/CardController.php, resources/js/Components/TaskFields.vue, resources/js/pages/Boards/Board.vue, lang/ru/tasks.php, routes/web.php, tests/Feature/Cards/TaskTest.php
+- Тесты: php artisan test --filter=TaskTest — pass (6 тестов, 64 проверки); php artisan test — pass (111 тестов, 1434 проверки); npm run build — успешно
+- Блокеры и решения: started_at трактуется как старт текущего запуска таймера (stop обнуляет, close сохраняет), spent_seconds накапливается событиями stop/close без отдельного пинга; типизация elapsedSeconds исправлена на CarbonInterface из-за CarbonImmutable в тестах.
+

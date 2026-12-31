@@ -3,6 +3,7 @@
 use App\Http\Controllers\Boards\Cards\CardController;
 use App\Http\Controllers\Boards\Statuses\StatusController;
 use App\Http\Controllers\Cards\Checklists\ChecklistController;
+use App\Http\Controllers\Cards\TaskFieldsController;
 use App\Http\Controllers\Comments\CommentsController;
 use App\Http\Controllers\Files\FileController;
 use App\Http\Controllers\Profile\ProfileController;
@@ -88,4 +89,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/boards/{board}/cards/{card}/checklists/{checklist}/items', [ChecklistController::class, 'storeItem'])->name('boards.cards.checklists.items.store');
     Route::put('/boards/{board}/cards/{card}/checklists/{checklist}/items/{item}', [ChecklistController::class, 'updateItem'])->name('boards.cards.checklists.items.update');
     Route::delete('/boards/{board}/cards/{card}/checklists/{checklist}/items/{item}', [ChecklistController::class, 'destroyItem'])->name('boards.cards.checklists.items.destroy');
+
+    Route::patch('/boards/{board}/cards/{card}/task', [TaskFieldsController::class, 'update'])->name('boards.cards.task.update');
+    Route::post('/boards/{board}/cards/{card}/task/start', [TaskFieldsController::class, 'start'])->name('boards.cards.task.start');
+    Route::post('/boards/{board}/cards/{card}/task/stop', [TaskFieldsController::class, 'stop'])->name('boards.cards.task.stop');
+    Route::post('/boards/{board}/cards/{card}/task/close', [TaskFieldsController::class, 'close'])->name('boards.cards.task.close');
 });
