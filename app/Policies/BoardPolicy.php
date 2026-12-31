@@ -18,6 +18,9 @@ class BoardPolicy
         return true;
     }
 
+    /**
+     * Создание/редактирование доски — все, кроме employee и observer.
+     */
     public function create(User $actor): bool
     {
         return in_array($actor->role, [UserRole::SuperAdmin, UserRole::Admin, UserRole::Manager], true);
@@ -28,8 +31,11 @@ class BoardPolicy
         return in_array($actor->role, [UserRole::SuperAdmin, UserRole::Admin, UserRole::Manager], true);
     }
 
+    /**
+     * Удаление доски — только super_admin и admin.
+     */
     public function delete(User $actor, Board $board): bool
     {
-        return in_array($actor->role, [UserRole::SuperAdmin, UserRole::Admin, UserRole::Manager], true);
+        return in_array($actor->role, [UserRole::SuperAdmin, UserRole::Admin], true);
     }
 }

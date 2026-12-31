@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Enums\UserRole;
+use App\Models\Board;
 use App\Models\File;
 use App\Models\Folder;
 use App\Models\FolderPermission;
@@ -12,17 +13,17 @@ use App\Models\User;
 class FolderPolicy
 {
     /**
-     * Раздел файлов проекта скрыт от наблюдателя.
+     * Раздел файлов проекта/доски скрыт от наблюдателя.
      */
-    public function viewAny(User $actor, Project $project): bool
+    public function viewAny(User $actor, Project|Board $subject): bool
     {
         return $actor->role !== UserRole::Observer;
     }
 
     /**
-     * Создание папки проекта (super_admin/admin).
+     * Создание папки проекта/доски (super_admin/admin).
      */
-    public function create(User $actor, Project $project): bool
+    public function create(User $actor, Project|Board $subject): bool
     {
         return in_array($actor->role, [UserRole::SuperAdmin, UserRole::Admin], true);
     }

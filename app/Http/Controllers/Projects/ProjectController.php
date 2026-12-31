@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Projects\AddParticipantRequest;
 use App\Http\Requests\Projects\StoreProjectRequest;
 use App\Http\Requests\Projects\UpdateProjectRequest;
+use App\Models\Board;
 use App\Models\Folder;
 use App\Models\Project;
 use App\Models\User;
@@ -126,6 +127,15 @@ class ProjectController extends Controller
             'can_edit' => $actor->can('update', $project),
             'can_manage_participants' => Gate::forUser($actor)->allows('manageParticipants', $project),
             'can_view_files' => Gate::forUser($actor)->allows('viewAny', [Folder::class, $project]),
+            'boards' => $project->boards()
+                ->orderBy('id')
+                ->get()
+                ->map(fn (Board $board): array => [
+                    'id' => $board->id,
+                    'name' => $board->name,
+                    'description' => $board->description,
+                ])
+                ->all(),
         ]);
     }
 

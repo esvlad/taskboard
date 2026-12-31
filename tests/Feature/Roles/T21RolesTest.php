@@ -73,13 +73,20 @@ test('modular policy matrix for boards and statuses', function () {
     foreach (UserRole::cases() as $role) {
         $user = User::factory()->create(['role' => $role]);
         $allowed = in_array($role, [UserRole::SuperAdmin, UserRole::Admin, UserRole::Manager], true);
+        $deleteAllowed = match (true) {
+            $role === UserRole::SuperAdmin, $role === UserRole::Admin => true,
+            $role === UserRole::Manager => false,
+            default => false,
+        };
 
         foreach ([Board::class => $board, Status::class => $status] as $modelClass => $model) {
+            $expectedDelete = $modelClass === Board::class ? $deleteAllowed : $allowed;
+
             expect(Gate::forUser($user)->allows('viewAny', $modelClass))->toBeTrue();
             expect(Gate::forUser($user)->allows('view', $model))->toBeTrue();
             expect(Gate::forUser($user)->allows('create', $modelClass))->toBe($allowed, "create {$modelClass} as {$role->value}");
             expect(Gate::forUser($user)->allows('update', $model))->toBe($allowed, "update {$modelClass} as {$role->value}");
-            expect(Gate::forUser($user)->allows('delete', $model))->toBe($allowed, "delete {$modelClass} as {$role->value}");
+            expect(Gate::forUser($user)->allows('delete', $model))->toBe($expectedDelete, "delete {$modelClass} as {$role->value}");
         }
     }
 });

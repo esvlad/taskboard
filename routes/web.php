@@ -3,6 +3,8 @@
 use App\Http\Controllers\Comments\CommentsController;
 use App\Http\Controllers\Files\FileController;
 use App\Http\Controllers\Profile\ProfileController;
+use App\Http\Controllers\Projects\Boards\BoardController;
+use App\Http\Controllers\Projects\Boards\BoardFilesController;
 use App\Http\Controllers\Projects\Files\ArchiveController;
 use App\Http\Controllers\Projects\Files\ProjectFilesController;
 use App\Http\Controllers\Projects\ProjectController;
@@ -55,4 +57,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/projects/{project}/files/archive', [ArchiveController::class, 'index'])->name('projects.files.archive.index');
     Route::patch('/projects/{project}/files/archive/{file}/restore', [ArchiveController::class, 'restore'])->name('projects.files.archive.restore');
+
+    Route::get('/projects/{project}/boards', [BoardController::class, 'index'])->name('projects.boards.index');
+    Route::post('/projects/{project}/boards', [BoardController::class, 'store'])->name('projects.boards.store');
+    Route::get('/projects/{project}/boards/{board}', [BoardController::class, 'show'])->name('projects.boards.show');
+    Route::put('/projects/{project}/boards/{board}', [BoardController::class, 'update'])->name('projects.boards.update');
+    Route::delete('/projects/{project}/boards/{board}', [BoardController::class, 'destroy'])->name('projects.boards.destroy');
+    Route::get('/projects/{project}/boards/{board}/files', [BoardFilesController::class, 'index'])->name('projects.boards.files.index');
+    Route::post('/projects/{project}/boards/{board}/files/upload', [BoardFilesController::class, 'upload'])->name('projects.boards.files.upload');
 });

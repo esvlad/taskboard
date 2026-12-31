@@ -34,12 +34,19 @@ type ProjectData = {
     participants: Participant[];
 };
 
+type BoardShort = {
+    id: number;
+    name: string;
+    description: string;
+};
+
 const props = defineProps<{
     project: ProjectData;
     available_users: AvailableUser[];
     can_edit: boolean;
     can_manage_participants: boolean;
     can_view_files: boolean;
+    boards: BoardShort[];
 }>();
 
 const { __ } = useTranslations();
@@ -134,8 +141,40 @@ const removeParticipant = (participant: Participant): void => {
                 </button>
             </div>
 
-            <div v-if="activeTab === 'boards'" class="rounded border border-neutral-200 bg-white p-4 text-neutral-500">
-                {{ __('projects.boards_stub') }}
+            <div v-if="activeTab === 'boards'" class="rounded border border-neutral-200 bg-white p-4">
+                <div class="mb-3 flex items-center justify-between">
+                    <h3 class="text-sm font-semibold">{{ __('boards.title') }}</h3>
+                    <Link
+                        :href="`/projects/${project.id}/boards`"
+                        class="text-xs text-blue-700 hover:underline"
+                    >
+                        {{ __('boards.management') }}
+                    </Link>
+                </div>
+
+                <p v-if="boards.length === 0" class="text-xs text-neutral-500">
+                    {{ __('boards.empty') }}
+                </p>
+
+                <ul v-else class="flex flex-col divide-y divide-neutral-100">
+                    <li
+                        v-for="board in boards"
+                        :key="board.id"
+                        class="flex items-center justify-between gap-3 py-2"
+                    >
+                        <div class="min-w-0">
+                            <Link
+                                :href="`/projects/${project.id}/boards/${board.id}`"
+                                class="font-medium text-blue-700 hover:underline"
+                            >
+                                {{ board.name }}
+                            </Link>
+                            <p v-if="board.description" class="truncate text-xs text-neutral-500">
+                                {{ board.description }}
+                            </p>
+                        </div>
+                    </li>
+                </ul>
             </div>
 
             <div v-if="activeTab === 'files'" class="rounded border border-neutral-200 bg-white p-4 text-neutral-500">

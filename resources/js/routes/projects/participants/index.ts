@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::store
- * @see app/Http/Controllers/Projects/ProjectController.php:157
+ * @see app/Http/Controllers/Projects/ProjectController.php:167
  * @route '/projects/{project}/participants'
  */
 export const store = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::store
- * @see app/Http/Controllers/Projects/ProjectController.php:157
+ * @see app/Http/Controllers/Projects/ProjectController.php:167
  * @route '/projects/{project}/participants'
  */
 store.url = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ store.url = (args: { project: number | { id: number } } | [project: number | { i
 
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::store
- * @see app/Http/Controllers/Projects/ProjectController.php:157
+ * @see app/Http/Controllers/Projects/ProjectController.php:167
  * @route '/projects/{project}/participants'
  */
 store.post = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ store.post = (args: { project: number | { id: number } } | [project: number | { 
 
     /**
 * @see \App\Http\Controllers\Projects\ProjectController::store
- * @see app/Http/Controllers/Projects/ProjectController.php:157
+ * @see app/Http/Controllers/Projects/ProjectController.php:167
  * @route '/projects/{project}/participants'
  */
     const storeForm = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -69,7 +69,7 @@ store.post = (args: { project: number | { id: number } } | [project: number | { 
 
             /**
 * @see \App\Http\Controllers\Projects\ProjectController::store
- * @see app/Http/Controllers/Projects/ProjectController.php:157
+ * @see app/Http/Controllers/Projects/ProjectController.php:167
  * @route '/projects/{project}/participants'
  */
         storeForm.post = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -80,7 +80,7 @@ store.post = (args: { project: number | { id: number } } | [project: number | { 
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::destroy
- * @see app/Http/Controllers/Projects/ProjectController.php:168
+ * @see app/Http/Controllers/Projects/ProjectController.php:178
  * @route '/projects/{project}/participants/{user}'
  */
 export const destroy = (args: { project: number | { id: number }, user: number | { id: number } } | [project: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -95,7 +95,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::destroy
- * @see app/Http/Controllers/Projects/ProjectController.php:168
+ * @see app/Http/Controllers/Projects/ProjectController.php:178
  * @route '/projects/{project}/participants/{user}'
  */
 destroy.url = (args: { project: number | { id: number }, user: number | { id: number } } | [project: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -125,7 +125,7 @@ destroy.url = (args: { project: number | { id: number }, user: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::destroy
- * @see app/Http/Controllers/Projects/ProjectController.php:168
+ * @see app/Http/Controllers/Projects/ProjectController.php:178
  * @route '/projects/{project}/participants/{user}'
  */
 destroy.delete = (args: { project: number | { id: number }, user: number | { id: number } } | [project: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -135,7 +135,7 @@ destroy.delete = (args: { project: number | { id: number }, user: number | { id:
 
     /**
 * @see \App\Http\Controllers\Projects\ProjectController::destroy
- * @see app/Http/Controllers/Projects/ProjectController.php:168
+ * @see app/Http/Controllers/Projects/ProjectController.php:178
  * @route '/projects/{project}/participants/{user}'
  */
     const destroyForm = (args: { project: number | { id: number }, user: number | { id: number } } | [project: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -150,7 +150,7 @@ destroy.delete = (args: { project: number | { id: number }, user: number | { id:
 
             /**
 * @see \App\Http\Controllers\Projects\ProjectController::destroy
- * @see app/Http/Controllers/Projects/ProjectController.php:168
+ * @see app/Http/Controllers/Projects/ProjectController.php:178
  * @route '/projects/{project}/participants/{user}'
  */
         destroyForm.delete = (args: { project: number | { id: number }, user: number | { id: number } } | [project: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

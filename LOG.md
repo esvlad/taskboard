@@ -93,3 +93,10 @@
 - Тесты: php artisan test --filter=ArchiveTest — pass (5 тестов, 103 проверки); php artisan test — pass (81 тест, 967 проверок); npm run build — успешно
 - Блокеры и решения: Восстановление использует withTrashed-поиск по id, так как мягко удалённые файлы не резолвятся стандартным route binding; доступ к архиву проверяется через FilePolicy.
 
+## [2026-12-31 06:45 UTC] TASK-T5.1 — Доски проекта
+- Статус: done
+- Сделано: Финализирована BoardPolicy (создание/редактирование — super_admin/admin/manager, удаление — только super_admin/admin, просмотр — все). Реализованы BoardController (CRUD досок проекта, настройки settings с employees_can_manage_cards=true по умолчанию, автосоздание корневой папки проекта при отсутствии и автопапки доски folderable=board внутри папки проекта) и BoardFilesController (файловый раздел доски с загрузкой в папки доски через FileService и правами folder_permissions). Добавлены маршруты projects.boards.*, Vue-страницы Boards/Index, Boards/Show (вкладки «Статусы», «Карточки», «Файлы»), Boards/Files/Index; список досок в проектной вкладке «Доски».
+- Изменённые файлы: app/Policies/BoardPolicy.php, app/Policies/FolderPolicy.php, app/Http/Controllers/Projects/Boards/{BoardController,BoardFilesController}.php, app/Http/Requests/Projects/Boards/{StoreBoardRequest,UpdateBoardRequest,UploadBoardFileRequest}.php, resources/js/pages/Projects/Boards/{Index,Show,Files/Index}.vue, resources/js/pages/Projects/Show.vue, app/Http/Controllers/Projects/ProjectController.php, lang/ru/boards.php, routes/web.php, tests/Feature/Boards/T51BoardsTest.php, tests/Feature/Roles/T21RolesTest.php (ожидание удаления доски приведено к финальной матрице T5.1)
+- Тесты: php artisan test --filter=T51BoardsTest — pass (5 тестов, 97 проверок); php artisan test — pass (86 тестов, 1064 проверки); npm run build — успешно
+- Блокеры и решения: FolderPolicy расширена приёмом Project|Board; ProjectController/Show.vue дополнены списком досок; матрица T2.1 по удалению доски уточнена согласно контракту T5.1.
+
