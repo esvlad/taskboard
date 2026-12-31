@@ -36,3 +36,10 @@
 - Изменённые файлы: app/Providers/FortifyServiceProvider.php, resources/js/pages/Auth/Login.vue, lang/ru/auth.php, tests/Feature/Auth/T11LoginTest.php
 - Тесты: php artisan test --filter=T11LoginTest — pass (6 тестов); php artisan test — pass (26 тестов); npm run build — успешно
 - Блокеры и решения: Remember-кука проверена эмуляцией истечения сессии с recaller-cookie.
+
+## [2026-12-31 03:05 UTC] TASK-T1.2 — Профиль пользователя
+- Статус: done
+- Сделано: Создана страница Profile/Edit (личные данные, read-only учётные данные с датами регистрации и последнего входа, блоки смены логина и пароля). Добавлены маршруты profile.edit/update/login.update/password.update, контроллер ProfileController и FormRequest-правила: ФИО/контакт, логин unique кроме себя, смена логина и пароля с подтверждением текущего пароля (current_password, подтверждение Fortify confirm-password), PasswordValidationRules.
+- Изменённые файлы: routes/web.php, app/Http/Controllers/Profile/ProfileController.php, app/Http/Requests/Profile/{UpdateProfileRequest,UpdateLoginRequest,UpdatePasswordRequest}.php, resources/js/pages/Profile/Edit.vue, lang/ru/profile.php, tests/Feature/Profile/T12ProfileTest.php
+- Тесты: php artisan test --filter=T12ProfileTest — pass (9 тестов); php artisan test — pass (35 тестов); npm run build — успешно
+- Блокеры и решения: Смена логина на свой текущий не требует пароля; при смене на другой логин требуется current_password.
