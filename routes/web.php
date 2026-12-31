@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Boards\Cards\CardController;
+use App\Http\Controllers\Boards\SettingsController;
 use App\Http\Controllers\Boards\Statuses\StatusController;
 use App\Http\Controllers\Cards\Checklists\ChecklistController;
 use App\Http\Controllers\Cards\TaskFieldsController;
@@ -94,4 +95,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/boards/{board}/cards/{card}/task/start', [TaskFieldsController::class, 'start'])->name('boards.cards.task.start');
     Route::post('/boards/{board}/cards/{card}/task/stop', [TaskFieldsController::class, 'stop'])->name('boards.cards.task.stop');
     Route::post('/boards/{board}/cards/{card}/task/close', [TaskFieldsController::class, 'close'])->name('boards.cards.task.close');
+
+    Route::get('/boards/{board}/settings', [SettingsController::class, 'edit'])->name('boards.settings.edit');
+    Route::put('/boards/{board}/settings', [SettingsController::class, 'update'])->name('boards.settings.update');
 });

@@ -128,3 +128,10 @@
 - Тесты: php artisan test --filter=TaskTest — pass (6 тестов, 64 проверки); php artisan test — pass (111 тестов, 1434 проверки); npm run build — успешно
 - Блокеры и решения: started_at трактуется как старт текущего запуска таймера (stop обнуляет, close сохраняет), spent_seconds накапливается событиями stop/close без отдельного пинга; типизация elapsedSeconds исправлена на CarbonInterface из-за CarbonImmutable в тестах.
 
+## [2026-12-31 10:10 UTC] TASK-T7.4 — Настройка доски: запрет сотрудникам
+- Статус: done
+- Сделано: Создан SettingsController (GET/PUT boards.settings.edit/update): страница настроек доступна всем (read-only для employee/observer), изменение — manager/admin/super_admin через BoardPolicy::update; валидация boolean для employees_can_manage_cards и сохранение в settings.json. Создана Vue-страница Boards/Settings.vue с переключателем и read-only подсказкой; ссылка «Настройки доски» добавлена на страницу доски. CardPolicy уже учитывает флаг (employee при false получает 403 на create/update/delete/move карточек, просмотр канбана остаётся).
+- Изменённые файлы: app/Http/Controllers/Boards/SettingsController.php, resources/js/pages/Boards/Settings.vue, resources/js/pages/Projects/Boards/Show.vue, lang/ru/boards.php, routes/web.php, tests/Feature/Boards/SettingsTest.php
+- Тесты: php artisan test --filter=SettingsTest — pass (4 теста, 116 проверок); php artisan test — pass (115 тестов, 1550 проверок); npm run build — успешно
+- Блокеры и решения: Отдельного изменения CardPolicy не потребовалось — флаг employees_can_manage_cards уже учитывался после T7.1; ссылка на настройки и ключи локализации добавлены вне списка задачи.
+

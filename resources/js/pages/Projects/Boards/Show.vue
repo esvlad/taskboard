@@ -102,9 +102,15 @@ const openFiles = (): void => {
                         </Button>
                     </div>
                 </div>
-                <div class="mt-2">
+                <div class="mt-2 flex items-center gap-3">
                     <Link :href="`/projects/${project.id}`" class="text-xs text-blue-700 hover:underline">
                         {{ __('boards.back_to_project') }}
+                    </Link>
+                    <Link
+                        :href="`/boards/${board.id}/settings`"
+                        class="text-xs text-blue-700 hover:underline"
+                    >
+                        {{ __('boards.settings') }}
                     </Link>
                 </div>
             </div>
