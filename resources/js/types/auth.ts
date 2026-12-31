@@ -1,14 +1,18 @@
 export type User = {
     id: number;
-    name: string;
-    email: string;
-    avatar?: string;
-    email_verified_at: string | null;
-    created_at: string;
-    updated_at: string;
-    [key: string]: unknown;
+    login: string;
+    last_name: string;
+    first_name: string;
+    patronymic: string;
+    contact: string;
+    role: string;
+    status: string;
+    full_name: string;
+    last_seen_at: string | null;
 };
 
 export type Auth = {
-    user: User;
+    user: User | null;
 };
+
+export type Translations = Record<string, Record<string, string>>;

@@ -35,12 +35,49 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'locale' => app()->getLocale(),
+            'translations' => $this->translations(),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user ? [
+                    'id' => $user->id,
+                    'login' => $user->login,
+                    'last_name' => $user->last_name,
+                    'first_name' => $user->first_name,
+                    'patronymic' => $user->patronymic,
+                    'contact' => $user->contact,
+                    'role' => $user->role?->value,
+                    'status' => $user->status?->value,
+                    'full_name' => trim($user->last_name.' '.$user->first_name.' '.$user->patronymic),
+                    'last_seen_at' => $user->last_seen_at?->toIso8601String(),
+                ] : null,
             ],
         ];
+    }
+
+    /**
+     * Загружает все файлы переводов текущей локали.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private function translations(): array
+    {
+        $directory = lang_path(app()->getLocale());
+
+        if (! is_dir($directory)) {
+            return [];
+        }
+
+        $translations = [];
+
+        foreach (glob($directory.'/*.php') ?: [] as $file) {
+            $translations[pathinfo($file, PATHINFO_FILENAME)] = require $file;
+        }
+
+        return $translations;
     }
 }
