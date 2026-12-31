@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Files\FileController;
 use App\Http\Controllers\Profile\ProfileController;
 use App\Http\Controllers\Users\UsersController;
 use Illuminate\Support\Facades\Route;
@@ -24,4 +25,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
     Route::post('/users', [UsersController::class, 'store'])->name('users.store');
     Route::patch('/users/{user}/status', [UsersController::class, 'updateStatus'])->name('users.status.update');
+
+    Route::post('/files', [FileController::class, 'store'])->name('files.store');
 });

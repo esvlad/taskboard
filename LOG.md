@@ -57,3 +57,16 @@
 - Изменённые файлы: app/Enums/UserRole.php, app/Policies/{UserPolicy,BoardPolicy,StatusPolicy,CardPolicy,CommentPolicy,ProjectPolicy,FilePolicy}.php, tests/Feature/Roles/T21RolesTest.php
 - Тесты: php artisan test --filter=T21RolesTest — pass (7 тестов, 222 проверки); php artisan test — pass (48 тестов, 587 проверок)
 - Блокеры и решения: Модульные политики реализованы по справочной матрице из контракта; уточнения прав проекта/файлов — в задачах T4+.
+
+## [2026-12-31 04:05 UTC] TASK-T3.1 — Сервис файлов
+- Статус: done
+- Сделано: Реализован FileService::attach (полиморфная привязка к project/board/card/comment, автосоздание дерева папок project → board → card → comment, переименование при коллизии report.pdf → report_1.pdf → report_2.pdf, сохранение файла на локальный диск). Добавлены UploadFileRequest и FileController@store с полиморфными fileable_type/fileable_id, проверкой типов/размера и запретом загрузки наблюдателю; маршрут files.store.
+- Изменённые файлы: app/Services/FileService.php, app/Http/Controllers/Files/FileController.php, app/Http/Requests/Files/UploadFileRequest.php, routes/web.php, tests/Feature/Files/T31FileServiceTest.php
+- Тесты: php artisan test --filter=T31FileServiceTest — pass (7 тестов); php artisan test — pass (55 тестов, 631 проверка)
+- Блокеры и решения: Запрет наблюдателю выполнен проверкой роли в контроллере; детальная матрица прав на папки/файлы — в T4.2.
+
+## Сессия 2026-12-31 — остановка
+- Причина: дальнейшее продолжение упирается в лимит контекста сессии.
+- Сделано: T0.1–T0.3, T1.1–T1.3, T2.1, T3.1 — все статусы done, коммиты выполнены.
+- Остаток работы: следующая pending-задача — T3.2 (Сервис комментариев), затем T4.1 и далее по PROGRESS.md.
+- Следующая сессия продолжает с первой pending-задачи PROGRESS.md.
