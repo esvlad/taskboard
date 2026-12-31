@@ -29,3 +29,10 @@
 - Изменённые файлы: resources/js/Layouts/AppLayout.vue, resources/js/Components/*.vue (11 файлов), resources/js/lib/i18n.ts, resources/js/pages/Dashboard.vue, resources/js/pages/Auth/Login.vue, resources/js/pages/Auth/ConfirmPassword.vue, resources/js/types/auth.ts, resources/js/types/global.d.ts, app/Http/Middleware/HandleInertiaRequests.php, lang/ru/auth.php, lang/ru/common.php, lang/ru/validation.php, tests/Feature/T03UiTest.php, .env.example
 - Тесты: php artisan test --filter=T03UiTest — pass (4 теста); php artisan test — pass (20 тестов); npm run build — успешно
 - Блокеры и решения: Для передачи переводов из lang/ru на клиент добавлено общее свойство translations в HandleInertiaRequests (файл вне исходного списка «Разрешено трогать»).
+
+## [2026-12-31 02:50 UTC] TASK-T1.1 — Вход по логину и паролю
+- Статус: done
+- Сделано: Настроен Fortify::authenticateUsing (поиск по login, проверка Hash, отказ заблокированному пользователю с сообщением «Аккаунт заблокирован администратором»). Слушатель события Login обновляет last_login_at. Форма входа дополнена чекбоксом «Запомнить меня»; rate limiting Fortify (5 попыток в минуту) подтверждён тестом.
+- Изменённые файлы: app/Providers/FortifyServiceProvider.php, resources/js/pages/Auth/Login.vue, lang/ru/auth.php, tests/Feature/Auth/T11LoginTest.php
+- Тесты: php artisan test --filter=T11LoginTest — pass (6 тестов); php artisan test — pass (26 тестов); npm run build — успешно
+- Блокеры и решения: Remember-кука проверена эмуляцией истечения сессии с recaller-cookie.

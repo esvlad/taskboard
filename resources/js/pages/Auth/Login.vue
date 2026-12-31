@@ -9,11 +9,13 @@ const { __ } = useTranslations();
 const form = useForm({
     login: '',
     password: '',
-    remember: true,
+    remember: false,
 });
 
 const submit = (): void => {
-    form.post('/login');
+    form.post('/login', {
+        onFinish: () => form.reset('password'),
+    });
 };
 </script>
 
@@ -44,7 +46,7 @@ const submit = (): void => {
                 />
                 <label class="flex items-center gap-2 text-xs text-neutral-600">
                     <input v-model="form.remember" type="checkbox" class="h-3.5 w-3.5" />
-                    {{ __('auth.remember') }}
+                    {{ __('auth.remember_me') }}
                 </label>
                 <Button type="submit" :disabled="form.processing">
                     {{ __('auth.submit') }}
