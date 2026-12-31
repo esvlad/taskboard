@@ -149,3 +149,10 @@
 - Тесты: php artisan test --filter=DashboardTest — pass (4 теста, 93 проверки); php artisan test — pass (123 теста, 1827 проверок); npm run build — успешно
 - Блокеры и решения: Для рабочего сайдбара на всех страницах список проектов передаётся через HandleInertiaRequests; маршрут dashboard переведён на контроллер, добавлены lang/ru/dashboard.php и breadcrumbs на страницы проекта/доски (вне списка задачи).
 
+## [2026-12-31 13:40 UTC] TASK-T8.3 — Финальный e2e-прогон
+- Статус: done
+- Сделано: Написан сквозной Pest-тест полного сценария (tests/Feature/E2E/FullScenarioTest.php): super_admin создаёт admin → admin manager → manager employee/observer; проект с участниками всех ролей и корневой папкой; доска со статусами и скрытием для employee/observer и manager; карточки task/note, drag&drop, reorder, история перемещений; поля задачи/таймер/закрытие; чек-лист с прогрессом; папка проекта, права загрузки, коллизия имён; комментарий с вложением в дереве project→board→card→comment, ответ и история правки; заявка на удаление, approve/архив, просмотр архива и восстановление; переключатель employees_can_manage_cards (403 сотруднику/наблюдателю, read-only канбан); дашборд со счётчиками видимых карточек.
+- Изменённые файлы: tests/Feature/E2E/FullScenarioTest.php
+- Тесты: php artisan test --filter=FullScenarioTest — pass (1 тест, 278 проверок); php artisan test — pass (124 теста, 2105 проверок); npm run build — успешно; vendor/bin/pint --dirty — pass
+- Блокеры и решения: Новых дефектов в ходе финального прогона не выявлено; ранее найденный и исправленный дефект (имя таблицы CardStatusHistory = card_status_history) учтён в T6.1. Все 22 задачи PROGRESS.md закрыты (done).
+
