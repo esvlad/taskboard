@@ -1,5 +1,6 @@
 import type { Directive } from 'vue';
 import type { Auth, Translations } from '@/types/auth';
+import type { SidebarProject } from '@/types/auth';
 
 // Extend ImportMeta interface for Vite...
 declare module 'vite/client' {
@@ -20,6 +21,7 @@ declare module '@inertiajs/core' {
             name: string;
             locale: string;
             translations: Translations;
+            sidebarProjects: SidebarProject[];
             auth: Auth;
             sidebarOpen: boolean;
             [key: string]: unknown;

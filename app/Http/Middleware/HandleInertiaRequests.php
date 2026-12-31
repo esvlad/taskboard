@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Project;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -42,6 +43,18 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'locale' => app()->getLocale(),
             'translations' => $this->translations(),
+            'sidebarProjects' => $user
+                ? Project::query()
+                    ->whereHas('users', fn ($query) => $query->where('users.id', $user->id))
+                    ->orderBy('id')
+                    ->get()
+                    ->map(fn (Project $project): array => [
+                        'id' => $project->id,
+                        'name' => $project->name,
+                        'url' => route('projects.show', $project),
+                    ])
+                    ->all()
+                : [],
             'auth' => [
                 'user' => $user ? [
                     'id' => $user->id,

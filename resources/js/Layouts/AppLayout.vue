@@ -1,11 +1,12 @@
 <script setup lang="ts">
 /**
  * Основной layout приложения: тёмный компактный сайдбар, светлая рабочая область,
- * верхняя панель с именем пользователя.
+ * верхняя панель с именем пользователя и хлебные крошки.
  *
  * Props:
  * - title?: string — заголовок страницы в верхней панели
- * - projects?: Array<{ id: number; name: string }> — список проектов в сайдбаре
+ * - projects?: Array<{ id: number; name: string; url?: string }> — список проектов в сайдбаре
+ * - breadcrumbs?: Array<{ label: string; href?: string }> — хлебные крошки
  *
  * Слот: default — содержимое страницы.
  */
@@ -15,14 +16,19 @@ import Avatar from '@/Components/Avatar.vue';
 import Dot from '@/Components/Dot.vue';
 import { useTranslations } from '@/lib/i18n';
 
+type SidebarProject = { id: number; name: string; url?: string };
+type Breadcrumb = { label: string; href?: string };
+
 const props = withDefaults(
     defineProps<{
         title?: string;
-        projects?: Array<{ id: number; name: string }>;
+        projects?: SidebarProject[];
+        breadcrumbs?: Breadcrumb[];
     }>(),
     {
         title: '',
         projects: () => [],
+        breadcrumbs: () => [],
     },
 );
 
@@ -41,7 +47,19 @@ const logout = (): void => {
     router.post('/logout');
 };
 
-const projectName = props.projects;
+const sharedProjects = computed<SidebarProject[]>(() => {
+    const data = page.props as { sidebarProjects?: SidebarProject[] };
+
+    return data.sidebarProjects ?? [];
+});
+
+const sidebarProjects = computed<SidebarProject[]>(() =>
+    props.projects.length > 0 ? props.projects : sharedProjects.value,
+);
+
+const canManageUsers = computed(() =>
+    ['super_admin', 'admin', 'manager'].includes(user.value?.role ?? ''),
+);
 </script>
 
 <template>
@@ -59,20 +77,29 @@ const projectName = props.projects;
                 >
                     {{ __('common.nav_dashboard') }}
                 </Link>
+                <Link
+                    v-if="canManageUsers"
+                    href="/users"
+                    class="rounded px-2 py-1.5 hover:bg-neutral-800 hover:text-white"
+                    :class="page.url.startsWith('/users') ? 'bg-neutral-800 text-white' : ''"
+                >
+                    {{ __('common.nav_users') }}
+                </Link>
             </nav>
 
             <div class="px-4 pt-3 pb-1 text-[11px] font-medium tracking-wide text-neutral-500 uppercase">
                 {{ __('common.nav_projects') }}
             </div>
             <div class="flex-1 overflow-y-auto px-2">
-                <p v-if="projectName.length === 0" class="px-2 py-1 text-xs text-neutral-500">
+                <p v-if="sidebarProjects.length === 0" class="px-2 py-1 text-xs text-neutral-500">
                     {{ __('common.projects_empty') }}
                 </p>
                 <ul v-else class="flex flex-col gap-0.5">
-                    <li v-for="project in projectName" :key="project.id">
+                    <li v-for="project in sidebarProjects" :key="project.id">
                         <Link
-                            :href="`/projects/${project.id}`"
+                            :href="project.url ?? `/projects/${project.id}`"
                             class="block truncate rounded px-2 py-1.5 hover:bg-neutral-800 hover:text-white"
+                            :class="page.url.startsWith(project.url ?? `/projects/${project.id}`) ? 'bg-neutral-800 text-white' : ''"
                         >
                             {{ project.name }}
                         </Link>
@@ -100,6 +127,7 @@ const projectName = props.projects;
                     <Link
                         href="/profile"
                         class="rounded px-2 py-1 text-xs hover:bg-neutral-800 hover:text-white"
+                        :class="page.url.startsWith('/profile') ? 'bg-neutral-800 text-white' : ''"
                     >
                         {{ __('common.nav_profile') }}
                     </Link>
@@ -122,6 +150,23 @@ const projectName = props.projects;
                     <span class="truncate">{{ user.full_name }}</span>
                 </div>
             </header>
+
+            <nav
+                v-if="breadcrumbs.length > 0"
+                class="flex items-center gap-1 border-b border-neutral-200 bg-white px-4 py-1.5 text-xs text-neutral-500"
+            >
+                <template v-for="(crumb, index) in breadcrumbs" :key="index">
+                    <span v-if="index > 0">/</span>
+                    <Link
+                        v-if="crumb.href"
+                        :href="crumb.href"
+                        class="hover:text-neutral-900 hover:underline"
+                    >
+                        {{ crumb.label }}
+                    </Link>
+                    <span v-else class="text-neutral-700">{{ crumb.label }}</span>
+                </template>
+            </nav>
 
             <main class="flex-1 overflow-y-auto p-4">
                 <slot />

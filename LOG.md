@@ -142,3 +142,10 @@
 - Тесты: php artisan test --filter=T81IntegrationTest — pass (4 теста, 184 проверки); php artisan test — pass (119 тестов, 1734 проверки); npm run build — успешно
 - Блокеры и решения: Проверка прав карточки применена к комментариям и файлам карточки (employee при employees_can_manage_cards=false получает 403), наблюдателю возвращаются пустые files/folders и can_comment=false; правки контроллеров и запросов вне списка задачи необходимы для сквозной интеграции.
 
+## [2026-12-31 12:40 UTC] TASK-T8.2 — Дашборд и навигация
+- Статус: done
+- Сделано: Создан DashboardController: проекты пользователя по project_user, счётчики карточек по видимым статусам, последние активные карточки (не закрытые, не в финальном статусе) с URL перехода, последняя активность по card_status_history, флаг can_create_project и ссылка на проекты. Переписана страница Dashboard.vue (пустое состояние с призывом создать проект, карточки проектов со счётчиками статусов, последние карточки, активность). AppLayout дополнен рабочим сайдбаром (проекты из общего prop sidebarProjects, пункт «Пользователи» по правам, активные состояния, хлебные крошки) и поддержкой breadcrumbs; хлебные крошки добавлены на страницы проекта и доски.
+- Изменённые файлы: app/Http/Controllers/DashboardController.php, resources/js/pages/Dashboard.vue, resources/js/Layouts/AppLayout.vue, app/Http/Middleware/HandleInertiaRequests.php (sidebarProjects), resources/js/types/{auth,global.d}.ts, resources/js/pages/Projects/{Show.vue,Boards/Show.vue}, lang/ru/dashboard.php, routes/web.php, tests/Feature/DashboardTest.php
+- Тесты: php artisan test --filter=DashboardTest — pass (4 теста, 93 проверки); php artisan test — pass (123 теста, 1827 проверок); npm run build — успешно
+- Блокеры и решения: Для рабочего сайдбара на всех страницах список проектов передаётся через HandleInertiaRequests; маршрут dashboard переведён на контроллер, добавлены lang/ru/dashboard.php и breadcrumbs на страницы проекта/доски (вне списка задачи).
+

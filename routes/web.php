@@ -6,6 +6,7 @@ use App\Http\Controllers\Boards\Statuses\StatusController;
 use App\Http\Controllers\Cards\Checklists\ChecklistController;
 use App\Http\Controllers\Cards\TaskFieldsController;
 use App\Http\Controllers\Comments\CommentsController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Files\FileController;
 use App\Http\Controllers\Profile\ProfileController;
 use App\Http\Controllers\Projects\Boards\BoardController;
@@ -15,7 +16,6 @@ use App\Http\Controllers\Projects\Files\ProjectFilesController;
 use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Users\UsersController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', function () {
     return auth()->check()
@@ -24,9 +24,7 @@ Route::get('/', function () {
 })->name('home');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', function () {
-        return Inertia::render('Dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');

@@ -120,7 +120,14 @@ const deleteBoard = (): void => {
 
 <template>
     <Head :title="board.name" />
-    <AppLayout :title="board.name">
+    <AppLayout
+        :title="board.name"
+        :breadcrumbs="[
+            { label: __('projects.title'), href: '/projects' },
+            { label: project.name, href: `/projects/${project.id}` },
+            { label: board.name },
+        ]"
+    >
         <div class="flex flex-col gap-4">
             <div class="rounded border border-neutral-200 bg-white p-4">
                 <div class="flex items-start justify-between gap-4">

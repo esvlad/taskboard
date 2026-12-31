@@ -16,3 +16,9 @@ export type Auth = {
 };
 
 export type Translations = Record<string, Record<string, string>>;
+
+export type SidebarProject = {
+    id: number;
+    name: string;
+    url?: string;
+};
