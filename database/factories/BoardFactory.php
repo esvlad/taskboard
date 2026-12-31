@@ -23,7 +23,7 @@ class BoardFactory extends Factory
             'project_id' => Project::factory(),
             'name' => fake()->words(2, true),
             'description' => fake()->sentence(),
-            'settings' => ['employees_can_manage_cards' => false],
+            'settings' => ['employees_can_manage_cards' => true],
         ];
     }
 

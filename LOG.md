@@ -107,3 +107,10 @@
 - Тесты: php artisan test --filter=T61StatusesTest — pass (7 тестов, 121 проверка); php artisan test — pass (93 теста, 1185 проверок); npm run build — успешно
 - Блокеры и решения: Исправлено имя таблицы CardStatusHistory (card_status_history), выявленное тестом переноса карточек; BoardController и страница доски дополнены статусами (вне списка задачи).
 
+## [2026-12-31 08:00 UTC] TASK-T7.1 — Карточки и drag&drop
+- Статус: done
+- Сделано: CardPolicy учитывает employees_can_manage_cards (employee не управляет карточками при false, observer никогда; manager+ всегда). Реализован CardController (index канбана по видимым статусам, store/update/destroy, move между статусами с записью card_status_history, reorder позиций внутри статуса). Добавлены запросы, маршруты boards.cards.*, канбан-страница Boards/Board.vue с drag&drop на нативных HTML5-событиях (без новой зависимости), бейджами типа и модальными формами создания/редактирования, lang/ru/cards.php; вкладка «Карточки» на странице доски ведёт на канбан.
+- Изменённые файлы: app/Policies/CardPolicy.php, app/Http/Controllers/Boards/Cards/CardController.php, app/Http/Requests/Boards/Cards/*.php (4 файла), resources/js/pages/Boards/Board.vue, resources/js/pages/Projects/Boards/Show.vue, lang/ru/cards.php, routes/web.php, database/factories/BoardFactory.php (settings по умолчанию true по контракту), tests/Feature/Cards/T71CardsTest.php
+- Тесты: php artisan test --filter=T71CardsTest — pass (7 тестов, 115 проверок); php artisan test — pass (100 тестов, 1300 проверок); npm run build — успешно
+- Блокеры и решения: Drag&drop реализован нативными HTML5-событиями без установки vue-draggable/SortableJS (изменение зависимостей не согласовано); при создании карточки пишется история с from_status_id=null.
+

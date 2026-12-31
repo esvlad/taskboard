@@ -1,0 +1,246 @@
+<?php
+
+namespace App\Http\Controllers\Boards\Cards;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Boards\Cards\MoveCardRequest;
+use App\Http\Requests\Boards\Cards\ReorderCardsRequest;
+use App\Http\Requests\Boards\Cards\StoreCardRequest;
+use App\Http\Requests\Boards\Cards\UpdateCardRequest;
+use App\Models\Board;
+use App\Models\Card;
+use App\Models\CardStatusHistory;
+use App\Models\Status;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class CardController extends Controller
+{
+    public function index(Request $request, Board $board): Response
+    {
+        Gate::authorize('viewAny', Card::class);
+
+        $actor = $request->user();
+
+        $statuses = Status::query()
+            ->where('board_id', $board->id)
+            ->visibleTo($actor)
+            ->orderBy('position')
+            ->orderBy('id')
+            ->get();
+
+        $statusIds = $statuses->pluck('id')->all();
+
+        $cardsByStatus = Card::query()
+            ->where('board_id', $board->id)
+            ->whereIn('status_id', $statusIds === [] ? [0] : $statusIds)
+            ->orderBy('position')
+            ->orderBy('id')
+            ->get()
+            ->groupBy('status_id');
+
+        $statusPayload = $statuses->map(fn (Status $status): array => [
+            'id' => $status->id,
+            'name' => $status->name,
+            'color' => $status->color,
+            'position' => $status->position,
+            'is_initial' => $status->is_initial,
+            'is_final' => $status->is_final,
+            'cards' => collect($cardsByStatus->get($status->id, []))
+                ->map(fn (Card $card): array => [
+                    'id' => $card->id,
+                    'type' => $card->type->value,
+                    'title' => $card->title,
+                    'description' => $card->description,
+                    'status_id' => $card->status_id,
+                    'position' => $card->position,
+                ])
+                ->all(),
+        ])->all();
+
+        return Inertia::render('Boards/Board', [
+            'board' => [
+                'id' => $board->id,
+                'name' => $board->name,
+                'project_id' => $board->project_id,
+                'settings' => [
+                    'employees_can_manage_cards' => (bool) ($board->settings['employees_can_manage_cards'] ?? true),
+                ],
+            ],
+            'statuses' => $statusPayload,
+            'can_manage' => Gate::forUser($actor)->allows('manage', [Card::class, $board]),
+        ]);
+    }
+
+    public function store(StoreCardRequest $request, Board $board): RedirectResponse
+    {
+        Gate::authorize('manage', [Card::class, $board]);
+
+        $validated = $request->validated();
+        $status = $this->resolveStatus($board, $validated['status_id'] ?? null);
+
+        $position = $validated['position']
+            ?? ((int) Card::query()->where('status_id', $status->id)->max('position') + 1);
+
+        Card::query()->create([
+            'board_id' => $board->id,
+            'status_id' => $status->id,
+            'type' => $validated['type'],
+            'title' => $validated['title'],
+            'description' => $validated['description'] ?? '',
+            'assignee_id' => null,
+            'spent_seconds' => 0,
+            'created_by' => $request->user()->id,
+            'position' => $position,
+        ]);
+
+        $card = Card::query()->where('board_id', $board->id)->latest('id')->firstOrFail();
+
+        CardStatusHistory::query()->create([
+            'card_id' => $card->id,
+            'from_status_id' => null,
+            'to_status_id' => $status->id,
+            'user_id' => $request->user()->id,
+            'changed_at' => now(),
+        ]);
+
+        return back()->with('success', __('cards.created'));
+    }
+
+    public function update(UpdateCardRequest $request, Board $board, Card $card): RedirectResponse
+    {
+        $this->ensureCardBelongsToBoard($card, $board);
+
+        Gate::authorize('update', $card);
+
+        $validated = $request->validated();
+
+        $card->forceFill([
+            'type' => $validated['type'],
+            'title' => $validated['title'],
+            'description' => $validated['description'] ?? '',
+        ])->save();
+
+        return back()->with('success', __('cards.updated'));
+    }
+
+    public function destroy(Request $request, Board $board, Card $card): RedirectResponse
+    {
+        $this->ensureCardBelongsToBoard($card, $board);
+
+        Gate::authorize('delete', $card);
+
+        $card->delete();
+
+        return back()->with('success', __('cards.deleted'));
+    }
+
+    public function move(MoveCardRequest $request, Board $board, Card $card): RedirectResponse
+    {
+        $this->ensureCardBelongsToBoard($card, $board);
+
+        Gate::authorize('update', $card);
+
+        $validated = $request->validated();
+        $targetStatus = $this->resolveStatus($board, $validated['status_id']);
+        $oldStatusId = $card->status_id;
+
+        $position = $validated['position']
+            ?? ((int) Card::query()
+                ->where('status_id', $targetStatus->id)
+                ->where('id', '!=', $card->id)
+                ->max('position') + 1);
+
+        DB::transaction(function () use ($card, $targetStatus, $oldStatusId, $position, $request): void {
+            $card->forceFill([
+                'status_id' => $targetStatus->id,
+                'position' => $position,
+            ])->save();
+
+            if ($oldStatusId !== $targetStatus->id) {
+                CardStatusHistory::query()->create([
+                    'card_id' => $card->id,
+                    'from_status_id' => $oldStatusId,
+                    'to_status_id' => $targetStatus->id,
+                    'user_id' => $request->user()->id,
+                    'changed_at' => now(),
+                ]);
+            }
+        });
+
+        return back()->with('success', __('cards.moved'));
+    }
+
+    public function reorder(ReorderCardsRequest $request, Board $board): RedirectResponse
+    {
+        Gate::authorize('manage', [Card::class, $board]);
+
+        $validated = $request->validated();
+        $status = $this->resolveStatus($board, $validated['status_id']);
+
+        $ids = array_map('intval', $validated['order']);
+        $uniqueIds = array_values(array_unique($ids));
+
+        $cards = Card::query()
+            ->where('board_id', $board->id)
+            ->where('status_id', $status->id)
+            ->whereIn('id', $uniqueIds)
+            ->get()
+            ->keyBy('id');
+
+        if ($cards->count() !== count($uniqueIds)) {
+            throw ValidationException::withMessages([
+                'order' => ['Карточка не относится к указанному статусу'],
+            ]);
+        }
+
+        DB::transaction(function () use ($ids, $cards): void {
+            foreach ($ids as $index => $id) {
+                $cards[$id]->forceFill(['position' => $index])->save();
+            }
+        });
+
+        return back()->with('success', __('cards.reordered'));
+    }
+
+    private function ensureCardBelongsToBoard(Card $card, Board $board): void
+    {
+        abort_unless($card->board_id === $board->id, 404);
+    }
+
+    private function resolveStatus(Board $board, mixed $statusId): Status
+    {
+        if ($statusId !== null) {
+            $status = Status::query()
+                ->where('board_id', $board->id)
+                ->where('id', (int) $statusId)
+                ->first();
+
+            if ($status === null) {
+                throw ValidationException::withMessages([
+                    'status_id' => ['Статус не относится к данной доске'],
+                ]);
+            }
+
+            return $status;
+        }
+
+        $status = Status::query()
+            ->where('board_id', $board->id)
+            ->where('is_initial', true)
+            ->first();
+
+        if ($status === null) {
+            throw ValidationException::withMessages([
+                'status_id' => ['У доски нет начального статуса'],
+            ]);
+        }
+
+        return $status;
+    }
+}

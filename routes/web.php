@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Boards\Cards\CardController;
 use App\Http\Controllers\Boards\Statuses\StatusController;
 use App\Http\Controllers\Comments\CommentsController;
 use App\Http\Controllers\Files\FileController;
@@ -72,4 +73,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/boards/{board}/statuses/reorder', [StatusController::class, 'reorder'])->name('boards.statuses.reorder');
     Route::put('/boards/{board}/statuses/{status}', [StatusController::class, 'update'])->name('boards.statuses.update');
     Route::delete('/boards/{board}/statuses/{status}', [StatusController::class, 'destroy'])->name('boards.statuses.destroy');
+
+    Route::get('/boards/{board}/cards', [CardController::class, 'index'])->name('boards.cards.index');
+    Route::post('/boards/{board}/cards', [CardController::class, 'store'])->name('boards.cards.store');
+    Route::post('/boards/{board}/cards/reorder', [CardController::class, 'reorder'])->name('boards.cards.reorder');
+    Route::put('/boards/{board}/cards/{card}', [CardController::class, 'update'])->name('boards.cards.update');
+    Route::delete('/boards/{board}/cards/{card}', [CardController::class, 'destroy'])->name('boards.cards.destroy');
+    Route::post('/boards/{board}/cards/{card}/move', [CardController::class, 'move'])->name('boards.cards.move');
 });

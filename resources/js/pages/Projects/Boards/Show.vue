@@ -170,8 +170,17 @@ const openFiles = (): void => {
                 </ul>
             </div>
 
-            <div v-if="activeTab === 'cards'" class="rounded border border-neutral-200 bg-white p-4 text-neutral-500">
-                {{ __('boards.cards_stub') }}
+            <div v-if="activeTab === 'cards'" class="rounded border border-neutral-200 bg-white p-4">
+                <div class="mb-3 flex items-center justify-between">
+                    <h3 class="text-sm font-semibold">{{ __('cards.title') }}</h3>
+                    <Link
+                        :href="`/boards/${board.id}/cards`"
+                        class="text-xs text-blue-700 hover:underline"
+                    >
+                        {{ __('boards.tab_cards') }}
+                    </Link>
+                </div>
+                <p class="text-xs text-neutral-500">{{ __('boards.cards_stub') }}</p>
             </div>
         </div>
 
