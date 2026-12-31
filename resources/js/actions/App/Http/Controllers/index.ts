@@ -3,12 +3,14 @@ import Users from './Users'
 import Files from './Files'
 import Comments from './Comments'
 import Projects from './Projects'
+import Boards from './Boards'
 const Controllers = {
     Profile: Object.assign(Profile, Profile),
 Users: Object.assign(Users, Users),
 Files: Object.assign(Files, Files),
 Comments: Object.assign(Comments, Comments),
 Projects: Object.assign(Projects, Projects),
+Boards: Object.assign(Boards, Boards),
 }
 
 export default Controllers

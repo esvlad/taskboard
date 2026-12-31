@@ -21,6 +21,8 @@ class CardStatusHistory extends Model
     /** @use HasFactory<CardStatusHistoryFactory> */
     use HasFactory;
 
+    protected $table = 'card_status_history';
+
     public $timestamps = false;
 
     protected $fillable = ['card_id', 'from_status_id', 'to_status_id', 'user_id', 'changed_at'];

@@ -17,12 +17,24 @@ type BoardData = {
     };
 };
 
+type StatusShort = {
+    id: number;
+    name: string;
+    color: string;
+    position: number;
+    is_initial: boolean;
+    is_final: boolean;
+    hidden_for: string[];
+};
+
 const props = defineProps<{
     project: { id: number; name: string };
     board: BoardData;
+    statuses: StatusShort[];
     can_edit: boolean;
     can_delete: boolean;
     can_view_files: boolean;
+    can_manage_statuses: boolean;
 }>();
 
 const { __ } = useTranslations();
@@ -124,8 +136,38 @@ const openFiles = (): void => {
                 </button>
             </div>
 
-            <div v-if="activeTab === 'statuses'" class="rounded border border-neutral-200 bg-white p-4 text-neutral-500">
-                {{ __('boards.statuses_stub') }}
+            <div v-if="activeTab === 'statuses'" class="rounded border border-neutral-200 bg-white p-4">
+                <div class="mb-3 flex items-center justify-between">
+                    <h3 class="text-sm font-semibold">{{ __('statuses.title') }}</h3>
+                    <Link
+                        v-if="can_manage_statuses"
+                        :href="`/boards/${board.id}/statuses`"
+                        class="text-xs text-blue-700 hover:underline"
+                    >
+                        {{ __('statuses.management') }}
+                    </Link>
+                </div>
+
+                <p v-if="statuses.length === 0" class="text-xs text-neutral-500">
+                    {{ __('statuses.empty') }}
+                </p>
+
+                <ul v-else class="flex flex-col gap-1.5">
+                    <li
+                        v-for="status in statuses"
+                        :key="status.id"
+                        class="flex items-center gap-2 rounded border border-neutral-100 px-2 py-1.5"
+                    >
+                        <span class="h-3 w-1 shrink-0 rounded" :style="{ backgroundColor: status.color }" />
+                        <span class="text-[13px]">{{ status.name }}</span>
+                        <span v-if="status.is_initial" class="ml-auto text-[11px] text-blue-700">
+                            {{ __('statuses.initial') }}
+                        </span>
+                        <span v-if="status.is_final" class="ml-auto text-[11px] text-green-700">
+                            {{ __('statuses.final') }}
+                        </span>
+                    </li>
+                </ul>
             </div>
 
             <div v-if="activeTab === 'cards'" class="rounded border border-neutral-200 bg-white p-4 text-neutral-500">

@@ -100,3 +100,10 @@
 - Тесты: php artisan test --filter=T51BoardsTest — pass (5 тестов, 97 проверок); php artisan test — pass (86 тестов, 1064 проверки); npm run build — успешно
 - Блокеры и решения: FolderPolicy расширена приёмом Project|Board; ProjectController/Show.vue дополнены списком досок; матрица T2.1 по удалению доски уточнена согласно контракту T5.1.
 
+## [2026-12-31 07:20 UTC] TASK-T6.1 — Статусы канбан
+- Статус: done
+- Сделано: В Status добавлен scopeVisibleTo (фильтрация скрытых для роли статусов на бэкенде) и isHiddenFor. StatusPolicy дополнена reorder (создание/правка/удаление/сортировка — super_admin/admin/manager). Реализован StatusController (index/store/update/reorder/destroy) с валидацией hex-цвета, drag-сортировкой позиций, защитой is_initial/is_final от удаления (422) и обязательным статусом-приёмником при удалении статуса с карточками (перенос карточек + запись card_status_history). При создании доски теперь создаются начальный и завершённый статусы; на странице доски статусы фильтруются для роли. Добавлены маршруты boards.statuses.*, Vue-панель Boards/Statuses/Index (drag, color-picker, чекбоксы hidden_for, удаление с переносом), lang/ru/statuses.php.
+- Изменённые файлы: app/Models/Status.php, app/Models/CardStatusHistory.php (исправлено имя таблицы по контракту), app/Policies/StatusPolicy.php, app/Http/Controllers/Boards/Statuses/StatusController.php, app/Http/Requests/Boards/Statuses/*.php (4 файла), app/Http/Controllers/Projects/Boards/BoardController.php, resources/js/pages/Boards/Statuses/Index.vue, resources/js/pages/Projects/Boards/Show.vue, lang/ru/statuses.php, routes/web.php, tests/Feature/Statuses/T61StatusesTest.php
+- Тесты: php artisan test --filter=T61StatusesTest — pass (7 тестов, 121 проверка); php artisan test — pass (93 теста, 1185 проверок); npm run build — успешно
+- Блокеры и решения: Исправлено имя таблицы CardStatusHistory (card_status_history), выявленное тестом переноса карточек; BoardController и страница доски дополнены статусами (вне списка задачи).
+

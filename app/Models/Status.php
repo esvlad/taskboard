@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Enums\UserRole;
 use Database\Factories\StatusFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -64,5 +66,24 @@ class Status extends Model
     public function cards(): HasMany
     {
         return $this->hasMany(Card::class);
+    }
+
+    /**
+     * Статусы, видимые пользователю: скрытые для его роли отфильтровываются.
+     *
+     * @param  Builder<Status>  $query
+     * @return Builder<Status>
+     */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        return $query->where(function (Builder $query) use ($user): void {
+            $query->whereNull('hidden_for')
+                ->orWhere('hidden_for', 'not like', '%"'.$user->role->value.'"%');
+        });
+    }
+
+    public function isHiddenFor(UserRole $role): bool
+    {
+        return in_array($role->value, $this->hidden_for ?? [], true);
     }
 }

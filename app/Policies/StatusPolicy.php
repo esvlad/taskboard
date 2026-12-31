@@ -32,4 +32,9 @@ class StatusPolicy
     {
         return in_array($actor->role, [UserRole::SuperAdmin, UserRole::Admin, UserRole::Manager], true);
     }
+
+    public function reorder(User $actor): bool
+    {
+        return in_array($actor->role, [UserRole::SuperAdmin, UserRole::Admin, UserRole::Manager], true);
+    }
 }

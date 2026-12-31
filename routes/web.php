@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Boards\Statuses\StatusController;
 use App\Http\Controllers\Comments\CommentsController;
 use App\Http\Controllers\Files\FileController;
 use App\Http\Controllers\Profile\ProfileController;
@@ -65,4 +66,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/projects/{project}/boards/{board}', [BoardController::class, 'destroy'])->name('projects.boards.destroy');
     Route::get('/projects/{project}/boards/{board}/files', [BoardFilesController::class, 'index'])->name('projects.boards.files.index');
     Route::post('/projects/{project}/boards/{board}/files/upload', [BoardFilesController::class, 'upload'])->name('projects.boards.files.upload');
+
+    Route::get('/boards/{board}/statuses', [StatusController::class, 'index'])->name('boards.statuses.index');
+    Route::post('/boards/{board}/statuses', [StatusController::class, 'store'])->name('boards.statuses.store');
+    Route::post('/boards/{board}/statuses/reorder', [StatusController::class, 'reorder'])->name('boards.statuses.reorder');
+    Route::put('/boards/{board}/statuses/{status}', [StatusController::class, 'update'])->name('boards.statuses.update');
+    Route::delete('/boards/{board}/statuses/{status}', [StatusController::class, 'destroy'])->name('boards.statuses.destroy');
 });

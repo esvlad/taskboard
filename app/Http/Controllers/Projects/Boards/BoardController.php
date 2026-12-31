@@ -8,6 +8,7 @@ use App\Http\Requests\Projects\Boards\UpdateBoardRequest;
 use App\Models\Board;
 use App\Models\Folder;
 use App\Models\Project;
+use App\Models\Status;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -72,6 +73,26 @@ class BoardController extends Controller
                 'name' => $board->name,
             ]);
 
+            Status::query()->create([
+                'board_id' => $board->id,
+                'name' => 'Новая',
+                'color' => '#6b7280',
+                'position' => 0,
+                'is_initial' => true,
+                'is_final' => false,
+                'hidden_for' => [],
+            ]);
+
+            Status::query()->create([
+                'board_id' => $board->id,
+                'name' => 'Завершено',
+                'color' => '#16a34a',
+                'position' => 1,
+                'is_initial' => false,
+                'is_final' => true,
+                'hidden_for' => [],
+            ]);
+
             return $board;
         });
 
@@ -88,6 +109,23 @@ class BoardController extends Controller
 
         $actor = $request->user();
 
+        $statuses = Status::query()
+            ->where('board_id', $board->id)
+            ->visibleTo($actor)
+            ->orderBy('position')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Status $status): array => [
+                'id' => $status->id,
+                'name' => $status->name,
+                'color' => $status->color,
+                'position' => $status->position,
+                'is_initial' => $status->is_initial,
+                'is_final' => $status->is_final,
+                'hidden_for' => $status->hidden_for ?? [],
+            ])
+            ->all();
+
         return Inertia::render('Projects/Boards/Show', [
             'project' => [
                 'id' => $project->id,
@@ -101,9 +139,11 @@ class BoardController extends Controller
                     'employees_can_manage_cards' => (bool) ($board->settings['employees_can_manage_cards'] ?? true),
                 ],
             ],
+            'statuses' => $statuses,
             'can_edit' => $actor->can('update', $board),
             'can_delete' => $actor->can('delete', $board),
             'can_view_files' => Gate::forUser($actor)->allows('viewAny', [Folder::class, $board]),
+            'can_manage_statuses' => Gate::forUser($actor)->allows('create', Status::class),
         ]);
     }
 
