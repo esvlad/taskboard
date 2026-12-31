@@ -7,6 +7,8 @@ use App\Http\Requests\Projects\AddParticipantRequest;
 use App\Http\Requests\Projects\StoreProjectRequest;
 use App\Http\Requests\Projects\UpdateProjectRequest;
 use App\Models\Board;
+use App\Models\Comment;
+use App\Models\File;
 use App\Models\Folder;
 use App\Models\Project;
 use App\Models\User;
@@ -113,6 +115,43 @@ class ProjectController extends Controller
                 ->all();
         }
 
+        $canViewFiles = Gate::forUser($actor)->allows('viewAny', [Folder::class, $project]);
+
+        $files = [];
+        $folders = [];
+
+        if ($canViewFiles) {
+            $files = File::query()
+                ->with('uploader')
+                ->where('fileable_type', Project::class)
+                ->where('fileable_id', $project->id)
+                ->where('is_archived', false)
+                ->orderBy('id')
+                ->get()
+                ->map(fn (File $file): array => [
+                    'id' => $file->id,
+                    'name' => $file->name,
+                    'original_name' => $file->original_name,
+                    'folder_id' => $file->folder_id,
+                    'created_at' => $file->created_at?->toISOString(),
+                    'uploaded_by_name' => $file->uploader
+                        ? trim($file->uploader->last_name.' '.$file->uploader->first_name.' '.$file->uploader->patronymic)
+                        : '',
+                ])
+                ->all();
+
+            $rootFolder = Folder::query()
+                ->where('folderable_type', Project::class)
+                ->where('folderable_id', $project->id)
+                ->whereNull('parent_id')
+                ->orderBy('id')
+                ->first();
+
+            if ($rootFolder !== null) {
+                $this->collectFoldersFlat($rootFolder, 0, $folders);
+            }
+        }
+
         return Inertia::render('Projects/Show', [
             'project' => [
                 'id' => $project->id,
@@ -126,7 +165,12 @@ class ProjectController extends Controller
             'available_users' => $availableUsers,
             'can_edit' => $actor->can('update', $project),
             'can_manage_participants' => Gate::forUser($actor)->allows('manageParticipants', $project),
-            'can_view_files' => Gate::forUser($actor)->allows('viewAny', [Folder::class, $project]),
+            'can_view_files' => $canViewFiles,
+            'can_comment' => Gate::forUser($actor)->allows('create', Comment::class),
+            'can_attach' => $canViewFiles,
+            'comments' => $this->mapComments($project->id),
+            'files' => $files,
+            'folders' => $folders,
             'boards' => $project->boards()
                 ->orderBy('id')
                 ->get()
@@ -182,5 +226,57 @@ class ProjectController extends Controller
         $project->users()->detach($user->id);
 
         return back()->with('success', __('projects.participant_removed'));
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function mapComments(int $projectId): array
+    {
+        return Comment::query()
+            ->with(['user', 'histories'])
+            ->where('commentable_type', Project::class)
+            ->where('commentable_id', $projectId)
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Comment $comment): array => [
+                'id' => $comment->id,
+                'body' => $comment->body,
+                'user_id' => $comment->user_id,
+                'user_name' => $comment->user
+                    ? trim($comment->user->last_name.' '.$comment->user->first_name.' '.$comment->user->patronymic)
+                    : '',
+                'reply_to_id' => $comment->reply_to_id,
+                'is_edited' => $comment->is_edited,
+                'created_at' => $comment->created_at?->toISOString(),
+                'updated_at' => $comment->updated_at?->toISOString(),
+                'histories' => $comment->histories
+                    ->sortBy('id')
+                    ->map(fn ($history): array => [
+                        'id' => $history->id,
+                        'old_body' => $history->old_body,
+                        'new_body' => $history->new_body,
+                        'changed_at' => $history->changed_at?->toISOString(),
+                    ])
+                    ->values()
+                    ->all(),
+            ])
+            ->all();
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $result
+     */
+    private function collectFoldersFlat(Folder $folder, int $depth, array &$result): void
+    {
+        $result[] = [
+            'id' => $folder->id,
+            'name' => $folder->name,
+            'depth' => $depth,
+        ];
+
+        foreach (Folder::query()->where('parent_id', $folder->id)->orderBy('id')->get() as $child) {
+            $this->collectFoldersFlat($child, $depth + 1, $result);
+        }
     }
 }

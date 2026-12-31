@@ -2,7 +2,9 @@
 import { ref } from 'vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
+import Attachments from '@/Components/Attachments.vue';
 import Button from '@/Components/Button.vue';
+import Comments from '@/Components/Comments.vue';
 import Input from '@/Components/Input.vue';
 import Modal from '@/Components/Modal.vue';
 import Textarea from '@/Components/Textarea.vue';
@@ -27,6 +29,40 @@ type StatusShort = {
     hidden_for: string[];
 };
 
+type CommentHistoryRow = {
+    id: number;
+    old_body: string;
+    new_body: string;
+    changed_at: string | null;
+};
+
+type CommentRow = {
+    id: number;
+    body: string;
+    user_id: number;
+    user_name: string;
+    reply_to_id: number | null;
+    is_edited: boolean;
+    created_at: string | null;
+    updated_at?: string | null;
+    histories?: CommentHistoryRow[];
+};
+
+type FileRow = {
+    id: number;
+    name: string;
+    original_name: string;
+    folder_id: number | null;
+    created_at: string | null;
+    uploaded_by_name: string;
+};
+
+type FolderRow = {
+    id: number;
+    name: string;
+    depth: number;
+};
+
 const props = defineProps<{
     project: { id: number; name: string };
     board: BoardData;
@@ -35,11 +71,16 @@ const props = defineProps<{
     can_delete: boolean;
     can_view_files: boolean;
     can_manage_statuses: boolean;
+    can_comment: boolean;
+    can_attach: boolean;
+    comments: CommentRow[];
+    files: FileRow[];
+    folders: FolderRow[];
 }>();
 
 const { __ } = useTranslations();
 
-const activeTab = ref<'statuses' | 'cards'>('statuses');
+const activeTab = ref<'statuses' | 'cards' | 'files' | 'comments'>('statuses');
 const showEdit = ref(false);
 
 const editForm = useForm({
@@ -75,9 +116,6 @@ const deleteBoard = (): void => {
     router.delete(`/projects/${props.project.id}/boards/${props.board.id}`);
 };
 
-const openFiles = (): void => {
-    router.visit(`/projects/${props.project.id}/boards/${props.board.id}/files`);
-};
 </script>
 
 <template>
@@ -135,10 +173,19 @@ const openFiles = (): void => {
                 <button
                     v-if="can_view_files"
                     type="button"
-                    class="border-b-2 border-transparent px-3 py-2 text-[13px] text-neutral-500"
-                    @click="openFiles"
+                    class="border-b-2 px-3 py-2 text-[13px]"
+                    :class="activeTab === 'files' ? 'border-neutral-900 font-medium text-neutral-900' : 'border-transparent text-neutral-500'"
+                    @click="activeTab = 'files'"
                 >
                     {{ __('boards.tab_files') }}
+                </button>
+                <button
+                    type="button"
+                    class="border-b-2 px-3 py-2 text-[13px]"
+                    :class="activeTab === 'comments' ? 'border-neutral-900 font-medium text-neutral-900' : 'border-transparent text-neutral-500'"
+                    @click="activeTab = 'comments'"
+                >
+                    {{ __('comments.title') }}
                 </button>
             </div>
 
@@ -187,6 +234,33 @@ const openFiles = (): void => {
                     </Link>
                 </div>
                 <p class="text-xs text-neutral-500">{{ __('boards.cards_stub') }}</p>
+            </div>
+
+            <div v-if="activeTab === 'files'" class="flex flex-col gap-3 rounded border border-neutral-200 bg-white p-4">
+                <Attachments
+                    fileable-type="board"
+                    :fileable-id="board.id"
+                    :files="files"
+                    :folders="folders"
+                    :can-upload="can_attach"
+                    :can-view="can_view_files"
+                />
+                <Link
+                    v-if="can_view_files"
+                    :href="`/projects/${project.id}/boards/${board.id}/files`"
+                    class="text-xs text-blue-700 hover:underline"
+                >
+                    {{ __('boards.files_title') }}
+                </Link>
+            </div>
+
+            <div v-if="activeTab === 'comments'" class="rounded border border-neutral-200 bg-white p-4">
+                <Comments
+                    commentable-type="board"
+                    :commentable-id="board.id"
+                    :comments="comments"
+                    :can-comment="can_comment"
+                />
             </div>
         </div>
 

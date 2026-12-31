@@ -13,6 +13,8 @@ use App\Models\Card;
 use App\Models\CardStatusHistory;
 use App\Models\Checklist;
 use App\Models\ChecklistItem;
+use App\Models\Comment;
+use App\Models\File;
 use App\Models\Status;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -118,6 +120,11 @@ class CardController extends Controller
                         ])
                         ->values()
                         ->all(),
+                    'comments' => $this->mapCardComments($card->id),
+                    'files' => $actor->role === UserRole::Observer ? [] : $this->mapCardFiles($card->id),
+                    'can_comment' => Gate::forUser($actor)->allows('update', $card),
+                    'can_attach' => Gate::forUser($actor)->allows('update', $card),
+                    'can_view_files' => $actor->role !== UserRole::Observer,
                 ])
                 ->all(),
         ])->all();
@@ -287,6 +294,67 @@ class CardController extends Controller
     private function ensureCardBelongsToBoard(Card $card, Board $board): void
     {
         abort_unless($card->board_id === $board->id, 404);
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function mapCardComments(int $cardId): array
+    {
+        return Comment::query()
+            ->with(['user', 'histories'])
+            ->where('commentable_type', Card::class)
+            ->where('commentable_id', $cardId)
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Comment $comment): array => [
+                'id' => $comment->id,
+                'body' => $comment->body,
+                'user_id' => $comment->user_id,
+                'user_name' => $comment->user
+                    ? trim($comment->user->last_name.' '.$comment->user->first_name.' '.$comment->user->patronymic)
+                    : '',
+                'reply_to_id' => $comment->reply_to_id,
+                'is_edited' => $comment->is_edited,
+                'created_at' => $comment->created_at?->toISOString(),
+                'updated_at' => $comment->updated_at?->toISOString(),
+                'histories' => $comment->histories
+                    ->sortBy('id')
+                    ->map(fn ($history): array => [
+                        'id' => $history->id,
+                        'old_body' => $history->old_body,
+                        'new_body' => $history->new_body,
+                        'changed_at' => $history->changed_at?->toISOString(),
+                    ])
+                    ->values()
+                    ->all(),
+            ])
+            ->all();
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function mapCardFiles(int $cardId): array
+    {
+        return File::query()
+            ->with('uploader')
+            ->where('fileable_type', Card::class)
+            ->where('fileable_id', $cardId)
+            ->where('is_archived', false)
+            ->orderBy('id')
+            ->get()
+            ->map(fn (File $file): array => [
+                'id' => $file->id,
+                'name' => $file->name,
+                'original_name' => $file->original_name,
+                'folder_id' => $file->folder_id,
+                'created_at' => $file->created_at?->toISOString(),
+                'uploaded_by_name' => $file->uploader
+                    ? trim($file->uploader->last_name.' '.$file->uploader->first_name.' '.$file->uploader->patronymic)
+                    : '',
+            ])
+            ->all();
     }
 
     private function resolveStatus(Board $board, mixed $statusId): Status

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\Files\FileController::store
- * @see app/Http/Controllers/Files/FileController.php:31
+ * @see app/Http/Controllers/Files/FileController.php:32
  * @route '/files'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Files\FileController::store
- * @see app/Http/Controllers/Files/FileController.php:31
+ * @see app/Http/Controllers/Files/FileController.php:32
  * @route '/files'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Files\FileController::store
- * @see app/Http/Controllers/Files/FileController.php:31
+ * @see app/Http/Controllers/Files/FileController.php:32
  * @route '/files'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\Files\FileController::store
- * @see app/Http/Controllers/Files/FileController.php:31
+ * @see app/Http/Controllers/Files/FileController.php:32
  * @route '/files'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\Files\FileController::store
- * @see app/Http/Controllers/Files/FileController.php:31
+ * @see app/Http/Controllers/Files/FileController.php:32
  * @route '/files'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

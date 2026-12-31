@@ -22,6 +22,12 @@ class StoreCommentRequest extends FormRequest
             'commentable_id' => ['required', 'integer', 'min:1'],
             'body' => ['required', 'string', 'max:10000'],
             'reply_to_id' => ['nullable', 'integer', 'min:1', 'exists:comments,id'],
+            'file' => [
+                'nullable',
+                'file',
+                'max:20480',
+                'mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,txt,csv,png,jpg,jpeg,gif,zip,rar,7z',
+            ],
         ];
     }
 }

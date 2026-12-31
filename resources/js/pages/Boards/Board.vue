@@ -2,9 +2,11 @@
 import { computed, ref } from 'vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
+import Attachments from '@/Components/Attachments.vue';
 import Badge from '@/Components/Badge.vue';
 import Button from '@/Components/Button.vue';
 import ChecklistSection from '@/Components/ChecklistSection.vue';
+import Comments from '@/Components/Comments.vue';
 import Input from '@/Components/Input.vue';
 import Modal from '@/Components/Modal.vue';
 import Select from '@/Components/Select.vue';
@@ -47,6 +49,34 @@ type AssigneeOption = {
     role_label: string;
 };
 
+type CommentHistoryData = {
+    id: number;
+    old_body: string;
+    new_body: string;
+    changed_at: string | null;
+};
+
+type CommentData = {
+    id: number;
+    body: string;
+    user_id: number;
+    user_name: string;
+    reply_to_id: number | null;
+    is_edited: boolean;
+    created_at: string | null;
+    updated_at?: string | null;
+    histories?: CommentHistoryData[];
+};
+
+type CardFileData = {
+    id: number;
+    name: string;
+    original_name: string;
+    folder_id: number | null;
+    created_at: string | null;
+    uploaded_by_name: string;
+};
+
 type CardRow = {
     id: number;
     type: 'task' | 'note';
@@ -62,6 +92,11 @@ type CardRow = {
     spent_seconds: number;
     status_history: HistoryItem[];
     checklists?: ChecklistData[];
+    comments?: CommentData[];
+    files?: CardFileData[];
+    can_comment: boolean;
+    can_attach: boolean;
+    can_view_files: boolean;
 };
 
 type StatusColumn = {
@@ -435,6 +470,26 @@ const onColumnDrop = (targetStatus: StatusColumn): void => {
                 :checklists="editCard.checklists ?? []"
                 :can-manage="can_manage"
             />
+
+            <div v-if="editCard" class="mt-4 border-t border-neutral-200 pt-3">
+                <Attachments
+                    fileable-type="card"
+                    :fileable-id="editCard.id"
+                    :files="editCard.files ?? []"
+                    :folders="[]"
+                    :can-upload="editCard.can_attach"
+                    :can-view="editCard.can_view_files"
+                />
+            </div>
+
+            <div v-if="editCard" class="mt-4 border-t border-neutral-200 pt-3">
+                <Comments
+                    commentable-type="card"
+                    :commentable-id="editCard.id"
+                    :comments="editCard.comments ?? []"
+                    :can-comment="editCard.can_comment"
+                />
+            </div>
 
             <template #footer>
                 <Button variant="secondary" @click="editCardId = null">{{ __('cards.cancel') }}</Button>

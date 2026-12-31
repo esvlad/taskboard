@@ -13,6 +13,7 @@ use App\Services\FileService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Gate;
 
 class FileController extends Controller
 {
@@ -42,6 +43,12 @@ class FileController extends Controller
             403,
             'Наблюдателю загрузка файлов запрещена',
         );
+
+        if ($fileable instanceof Card) {
+            Gate::authorize('update', $fileable);
+        } elseif ($fileable instanceof Comment && $fileable->commentable instanceof Card) {
+            Gate::authorize('update', $fileable->commentable);
+        }
 
         $file = $this->fileService->attach($fileable, $request->file('file'));
 

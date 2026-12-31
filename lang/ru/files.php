@@ -55,4 +55,6 @@ return [
     'archive_deleted_at' => 'Дата удаления',
     'archive_restore' => 'Восстановить',
     'archive_restored' => 'Файл восстановлен из архива',
+    'attachments_title' => 'Вложения',
+    'attachments_empty' => 'Файлов пока нет',
 ];
