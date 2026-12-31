@@ -114,3 +114,10 @@
 - Тесты: php artisan test --filter=T71CardsTest — pass (7 тестов, 115 проверок); php artisan test — pass (100 тестов, 1300 проверок); npm run build — успешно
 - Блокеры и решения: Drag&drop реализован нативными HTML5-событиями без установки vue-draggable/SortableJS (изменение зависимостей не согласовано); при создании карточки пишется история с from_status_id=null.
 
+## [2026-12-31 08:40 UTC] TASK-T7.2 — Чек-листы карточек
+- Статус: done
+- Сделано: Реализован ChecklistController (CRUD чек-листов и пунктов в рамках карточки, права через CardPolicy::update): создание с created_at, отметка пункта заполняет completed_at, снятие обнуляет; при отметке всех пунктов заполняется closed_at чек-листа, при снятии/добавлении незавершённого — сбрасывается. В CardController добавлена отдача checklists с items и progress (0–100). Созданы компоненты ChecklistSection, ChecklistCard, ChecklistProgress (прогресс через ProgressBar) и подключены в модальное окно карточки на канбане; lang/ru/checklists.php.
+- Изменённые файлы: app/Http/Controllers/Cards/Checklists/ChecklistController.php, app/Http/Requests/Cards/Checklists/*.php (4 файла), resources/js/Components/{ChecklistSection,ChecklistCard,ChecklistProgress}.vue, resources/js/pages/Boards/Board.vue, app/Http/Controllers/Boards/Cards/CardController.php, lang/ru/checklists.php, routes/web.php, tests/Feature/Checklists/T72ChecklistsTest.php
+- Тесты: php artisan test --filter=T72ChecklistsTest — pass (5 тестов, 70 проверок); php artisan test — pass (105 тестов, 1370 проверок); npm run build — успешно
+- Блокеры и решения: Маршруты чек-листов (boards.cards.checklists.*) добавлены в routes/web.php вне списка задачи; интеграция секции в Board.vue и выдача checklists в CardController также вне списка, но необходимы для UI и теста прогресса.
+

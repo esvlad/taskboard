@@ -1,7 +1,8 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
+import checklists from './checklists'
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::index
- * @see app/Http/Controllers/Boards/Cards/CardController.php:24
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:26
  * @route '/boards/{board}/cards'
  */
 export const index = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +17,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::index
- * @see app/Http/Controllers/Boards/Cards/CardController.php:24
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:26
  * @route '/boards/{board}/cards'
  */
 index.url = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +50,7 @@ index.url = (args: { board: number | { id: number } } | [board: number | { id: n
 
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::index
- * @see app/Http/Controllers/Boards/Cards/CardController.php:24
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:26
  * @route '/boards/{board}/cards'
  */
 index.get = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -58,7 +59,7 @@ index.get = (args: { board: number | { id: number } } | [board: number | { id: n
 })
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::index
- * @see app/Http/Controllers/Boards/Cards/CardController.php:24
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:26
  * @route '/boards/{board}/cards'
  */
 index.head = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -68,7 +69,7 @@ index.head = (args: { board: number | { id: number } } | [board: number | { id: 
 
     /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::index
- * @see app/Http/Controllers/Boards/Cards/CardController.php:24
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:26
  * @route '/boards/{board}/cards'
  */
     const indexForm = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -78,7 +79,7 @@ index.head = (args: { board: number | { id: number } } | [board: number | { id: 
 
             /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::index
- * @see app/Http/Controllers/Boards/Cards/CardController.php:24
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:26
  * @route '/boards/{board}/cards'
  */
         indexForm.get = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -87,7 +88,7 @@ index.head = (args: { board: number | { id: number } } | [board: number | { id: 
         })
             /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::index
- * @see app/Http/Controllers/Boards/Cards/CardController.php:24
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:26
  * @route '/boards/{board}/cards'
  */
         indexForm.head = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -103,7 +104,7 @@ index.head = (args: { board: number | { id: number } } | [board: number | { id: 
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::store
- * @see app/Http/Controllers/Boards/Cards/CardController.php:80
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:107
  * @route '/boards/{board}/cards'
  */
 export const store = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -118,7 +119,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::store
- * @see app/Http/Controllers/Boards/Cards/CardController.php:80
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:107
  * @route '/boards/{board}/cards'
  */
 store.url = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -151,7 +152,7 @@ store.url = (args: { board: number | { id: number } } | [board: number | { id: n
 
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::store
- * @see app/Http/Controllers/Boards/Cards/CardController.php:80
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:107
  * @route '/boards/{board}/cards'
  */
 store.post = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -161,7 +162,7 @@ store.post = (args: { board: number | { id: number } } | [board: number | { id: 
 
     /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::store
- * @see app/Http/Controllers/Boards/Cards/CardController.php:80
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:107
  * @route '/boards/{board}/cards'
  */
     const storeForm = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -171,7 +172,7 @@ store.post = (args: { board: number | { id: number } } | [board: number | { id: 
 
             /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::store
- * @see app/Http/Controllers/Boards/Cards/CardController.php:80
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:107
  * @route '/boards/{board}/cards'
  */
         storeForm.post = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -182,7 +183,7 @@ store.post = (args: { board: number | { id: number } } | [board: number | { id: 
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::reorder
- * @see app/Http/Controllers/Boards/Cards/CardController.php:179
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:206
  * @route '/boards/{board}/cards/reorder'
  */
 export const reorder = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -197,7 +198,7 @@ reorder.definition = {
 
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::reorder
- * @see app/Http/Controllers/Boards/Cards/CardController.php:179
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:206
  * @route '/boards/{board}/cards/reorder'
  */
 reorder.url = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -230,7 +231,7 @@ reorder.url = (args: { board: number | { id: number } } | [board: number | { id:
 
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::reorder
- * @see app/Http/Controllers/Boards/Cards/CardController.php:179
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:206
  * @route '/boards/{board}/cards/reorder'
  */
 reorder.post = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -240,7 +241,7 @@ reorder.post = (args: { board: number | { id: number } } | [board: number | { id
 
     /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::reorder
- * @see app/Http/Controllers/Boards/Cards/CardController.php:179
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:206
  * @route '/boards/{board}/cards/reorder'
  */
     const reorderForm = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -250,7 +251,7 @@ reorder.post = (args: { board: number | { id: number } } | [board: number | { id
 
             /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::reorder
- * @see app/Http/Controllers/Boards/Cards/CardController.php:179
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:206
  * @route '/boards/{board}/cards/reorder'
  */
         reorderForm.post = (args: { board: number | { id: number } } | [board: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -261,7 +262,7 @@ reorder.post = (args: { board: number | { id: number } } | [board: number | { id
     reorder.form = reorderForm
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::update
- * @see app/Http/Controllers/Boards/Cards/CardController.php:115
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:142
  * @route '/boards/{board}/cards/{card}'
  */
 export const update = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -276,7 +277,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::update
- * @see app/Http/Controllers/Boards/Cards/CardController.php:115
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:142
  * @route '/boards/{board}/cards/{card}'
  */
 update.url = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -306,7 +307,7 @@ update.url = (args: { board: number | { id: number }, card: number | { id: numbe
 
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::update
- * @see app/Http/Controllers/Boards/Cards/CardController.php:115
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:142
  * @route '/boards/{board}/cards/{card}'
  */
 update.put = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -316,7 +317,7 @@ update.put = (args: { board: number | { id: number }, card: number | { id: numbe
 
     /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::update
- * @see app/Http/Controllers/Boards/Cards/CardController.php:115
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:142
  * @route '/boards/{board}/cards/{card}'
  */
     const updateForm = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -331,7 +332,7 @@ update.put = (args: { board: number | { id: number }, card: number | { id: numbe
 
             /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::update
- * @see app/Http/Controllers/Boards/Cards/CardController.php:115
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:142
  * @route '/boards/{board}/cards/{card}'
  */
         updateForm.put = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -347,7 +348,7 @@ update.put = (args: { board: number | { id: number }, card: number | { id: numbe
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::destroy
- * @see app/Http/Controllers/Boards/Cards/CardController.php:132
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:159
  * @route '/boards/{board}/cards/{card}'
  */
 export const destroy = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -362,7 +363,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::destroy
- * @see app/Http/Controllers/Boards/Cards/CardController.php:132
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:159
  * @route '/boards/{board}/cards/{card}'
  */
 destroy.url = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -392,7 +393,7 @@ destroy.url = (args: { board: number | { id: number }, card: number | { id: numb
 
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::destroy
- * @see app/Http/Controllers/Boards/Cards/CardController.php:132
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:159
  * @route '/boards/{board}/cards/{card}'
  */
 destroy.delete = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -402,7 +403,7 @@ destroy.delete = (args: { board: number | { id: number }, card: number | { id: n
 
     /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::destroy
- * @see app/Http/Controllers/Boards/Cards/CardController.php:132
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:159
  * @route '/boards/{board}/cards/{card}'
  */
     const destroyForm = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -417,7 +418,7 @@ destroy.delete = (args: { board: number | { id: number }, card: number | { id: n
 
             /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::destroy
- * @see app/Http/Controllers/Boards/Cards/CardController.php:132
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:159
  * @route '/boards/{board}/cards/{card}'
  */
         destroyForm.delete = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -433,7 +434,7 @@ destroy.delete = (args: { board: number | { id: number }, card: number | { id: n
     destroy.form = destroyForm
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::move
- * @see app/Http/Controllers/Boards/Cards/CardController.php:143
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:170
  * @route '/boards/{board}/cards/{card}/move'
  */
 export const move = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -448,7 +449,7 @@ move.definition = {
 
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::move
- * @see app/Http/Controllers/Boards/Cards/CardController.php:143
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:170
  * @route '/boards/{board}/cards/{card}/move'
  */
 move.url = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -478,7 +479,7 @@ move.url = (args: { board: number | { id: number }, card: number | { id: number 
 
 /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::move
- * @see app/Http/Controllers/Boards/Cards/CardController.php:143
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:170
  * @route '/boards/{board}/cards/{card}/move'
  */
 move.post = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -488,7 +489,7 @@ move.post = (args: { board: number | { id: number }, card: number | { id: number
 
     /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::move
- * @see app/Http/Controllers/Boards/Cards/CardController.php:143
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:170
  * @route '/boards/{board}/cards/{card}/move'
  */
     const moveForm = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -498,7 +499,7 @@ move.post = (args: { board: number | { id: number }, card: number | { id: number
 
             /**
 * @see \App\Http\Controllers\Boards\Cards\CardController::move
- * @see app/Http/Controllers/Boards/Cards/CardController.php:143
+ * @see app/Http/Controllers/Boards/Cards/CardController.php:170
  * @route '/boards/{board}/cards/{card}/move'
  */
         moveForm.post = (args: { board: number | { id: number }, card: number | { id: number } } | [board: number | { id: number }, card: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -514,6 +515,7 @@ reorder: Object.assign(reorder, reorder),
 update: Object.assign(update, update),
 destroy: Object.assign(destroy, destroy),
 move: Object.assign(move, move),
+checklists: Object.assign(checklists, checklists),
 }
 
 export default cards

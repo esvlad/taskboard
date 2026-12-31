@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Boards\Cards\CardController;
 use App\Http\Controllers\Boards\Statuses\StatusController;
+use App\Http\Controllers\Cards\Checklists\ChecklistController;
 use App\Http\Controllers\Comments\CommentsController;
 use App\Http\Controllers\Files\FileController;
 use App\Http\Controllers\Profile\ProfileController;
@@ -80,4 +81,11 @@ Route::middleware('auth')->group(function () {
     Route::put('/boards/{board}/cards/{card}', [CardController::class, 'update'])->name('boards.cards.update');
     Route::delete('/boards/{board}/cards/{card}', [CardController::class, 'destroy'])->name('boards.cards.destroy');
     Route::post('/boards/{board}/cards/{card}/move', [CardController::class, 'move'])->name('boards.cards.move');
+
+    Route::post('/boards/{board}/cards/{card}/checklists', [ChecklistController::class, 'store'])->name('boards.cards.checklists.store');
+    Route::put('/boards/{board}/cards/{card}/checklists/{checklist}', [ChecklistController::class, 'update'])->name('boards.cards.checklists.update');
+    Route::delete('/boards/{board}/cards/{card}/checklists/{checklist}', [ChecklistController::class, 'destroy'])->name('boards.cards.checklists.destroy');
+    Route::post('/boards/{board}/cards/{card}/checklists/{checklist}/items', [ChecklistController::class, 'storeItem'])->name('boards.cards.checklists.items.store');
+    Route::put('/boards/{board}/cards/{card}/checklists/{checklist}/items/{item}', [ChecklistController::class, 'updateItem'])->name('boards.cards.checklists.items.update');
+    Route::delete('/boards/{board}/cards/{card}/checklists/{checklist}/items/{item}', [ChecklistController::class, 'destroyItem'])->name('boards.cards.checklists.items.destroy');
 });

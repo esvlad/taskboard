@@ -10,6 +10,8 @@ use App\Http\Requests\Boards\Cards\UpdateCardRequest;
 use App\Models\Board;
 use App\Models\Card;
 use App\Models\CardStatusHistory;
+use App\Models\Checklist;
+use App\Models\ChecklistItem;
 use App\Models\Status;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -37,6 +39,7 @@ class CardController extends Controller
         $statusIds = $statuses->pluck('id')->all();
 
         $cardsByStatus = Card::query()
+            ->with(['checklists.items'])
             ->where('board_id', $board->id)
             ->whereIn('status_id', $statusIds === [] ? [0] : $statusIds)
             ->orderBy('position')
@@ -59,6 +62,30 @@ class CardController extends Controller
                     'description' => $card->description,
                     'status_id' => $card->status_id,
                     'position' => $card->position,
+                    'checklists' => $card->checklists
+                        ->sortBy('id')
+                        ->map(fn (Checklist $checklist): array => [
+                            'id' => $checklist->id,
+                            'name' => $checklist->name,
+                            'created_at' => $checklist->created_at?->toISOString(),
+                            'closed_at' => $checklist->closed_at?->toISOString(),
+                            'progress' => $checklist->items->count() > 0
+                                ? (int) round($checklist->items->where('is_done', true)->count() / $checklist->items->count() * 100)
+                                : 0,
+                            'items' => $checklist->items
+                                ->sortBy('id')
+                                ->map(fn (ChecklistItem $item): array => [
+                                    'id' => $item->id,
+                                    'text' => $item->text,
+                                    'is_done' => $item->is_done,
+                                    'created_at' => $item->created_at?->toISOString(),
+                                    'completed_at' => $item->completed_at?->toISOString(),
+                                ])
+                                ->values()
+                                ->all(),
+                        ])
+                        ->values()
+                        ->all(),
                 ])
                 ->all(),
         ])->all();

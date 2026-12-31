@@ -4,11 +4,29 @@ import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import Badge from '@/Components/Badge.vue';
 import Button from '@/Components/Button.vue';
+import ChecklistSection from '@/Components/ChecklistSection.vue';
 import Input from '@/Components/Input.vue';
 import Modal from '@/Components/Modal.vue';
 import Select from '@/Components/Select.vue';
 import Textarea from '@/Components/Textarea.vue';
 import { useTranslations } from '@/lib/i18n';
+
+type ChecklistItemData = {
+    id: number;
+    text: string;
+    is_done: boolean;
+    created_at: string | null;
+    completed_at: string | null;
+};
+
+type ChecklistData = {
+    id: number;
+    name: string;
+    created_at: string | null;
+    closed_at: string | null;
+    progress: number;
+    items: ChecklistItemData[];
+};
 
 type CardRow = {
     id: number;
@@ -17,6 +35,7 @@ type CardRow = {
     description: string;
     status_id: number;
     position: number;
+    checklists?: ChecklistData[];
 };
 
 type StatusColumn = {
@@ -43,8 +62,24 @@ const props = defineProps<{
 const { __ } = useTranslations();
 
 const showCreate = ref(false);
-const editTarget = ref<CardRow | null>(null);
+const editCardId = ref<number | null>(null);
 const dragged = ref<{ card: CardRow; fromStatusId: number } | null>(null);
+
+const editCard = computed<CardRow | null>(() => {
+    if (editCardId.value === null) {
+        return null;
+    }
+
+    for (const status of props.statuses) {
+        const found = status.cards.find((card) => card.id === editCardId.value);
+
+        if (found) {
+            return found;
+        }
+    }
+
+    return null;
+});
 
 const createForm = useForm<{
     type: 'task' | 'note';
@@ -97,7 +132,7 @@ const submitCreate = (): void => {
 };
 
 const openEdit = (card: CardRow): void => {
-    editTarget.value = card;
+    editCardId.value = card.id;
     editForm.type = card.type;
     editForm.title = card.title;
     editForm.description = card.description;
@@ -105,14 +140,14 @@ const openEdit = (card: CardRow): void => {
 };
 
 const submitEdit = (): void => {
-    if (!editTarget.value) {
+    if (editCardId.value === null) {
         return;
     }
 
-    editForm.put(`/boards/${props.board.id}/cards/${editTarget.value.id}`, {
+    editForm.put(`/boards/${props.board.id}/cards/${editCardId.value}`, {
         preserveScroll: true,
         onSuccess: () => {
-            editTarget.value = null;
+            editCardId.value = null;
         },
     });
 };
@@ -333,7 +368,7 @@ const onColumnDrop = (targetStatus: StatusColumn): void => {
             </template>
         </Modal>
 
-        <Modal :show="editTarget !== null" :title="__('cards.edit')" @close="editTarget = null">
+        <Modal :show="editCard !== null" :title="__('cards.edit')" @close="editCardId = null">
             <form class="flex flex-col gap-3" @submit.prevent="submitEdit">
                 <Select
                     v-model="editForm.type"
@@ -354,8 +389,17 @@ const onColumnDrop = (targetStatus: StatusColumn): void => {
                     :rows="3"
                 />
             </form>
+
+            <ChecklistSection
+                v-if="editCard"
+                :board-id="board.id"
+                :card-id="editCard.id"
+                :checklists="editCard.checklists ?? []"
+                :can-manage="can_manage"
+            />
+
             <template #footer>
-                <Button variant="secondary" @click="editTarget = null">{{ __('cards.cancel') }}</Button>
+                <Button variant="secondary" @click="editCardId = null">{{ __('cards.cancel') }}</Button>
                 <Button :disabled="editForm.processing" @click="submitEdit">{{ __('cards.save') }}</Button>
             </template>
         </Modal>
