@@ -65,8 +65,10 @@
 - Тесты: php artisan test --filter=T31FileServiceTest — pass (7 тестов); php artisan test — pass (55 тестов, 631 проверка)
 - Блокеры и решения: Запрет наблюдателю выполнен проверкой роли в контроллере; детальная матрица прав на папки/файлы — в T4.2.
 
-## Сессия 2026-12-31 — остановка
-- Причина: дальнейшее продолжение упирается в лимит контекста сессии.
-- Сделано: T0.1–T0.3, T1.1–T1.3, T2.1, T3.1 — все статусы done, коммиты выполнены.
-- Остаток работы: следующая pending-задача — T3.2 (Сервис комментариев), затем T4.1 и далее по PROGRESS.md.
-- Следующая сессия продолжает с первой pending-задачи PROGRESS.md.
+## [2026-12-31 04:30 UTC] TASK-T3.2 — Сервис комментариев
+- Статус: done
+- Сделано: Реализован CommentService::create/update/delete (полиморфные комментарии card/board/project, ответы reply_to_id, история правок в comment_histories, флаг is_edited). Добавлены StoreCommentRequest, UpdateCommentRequest, CommentsController (store/update/destroy) с проверкой CommentPolicy и правилом «автор или вышестоящая роль»; маршруты comments.store/update/destroy. Создан базовый Vue-компонент CommentList (список, форма, ответы, редактирование).
+- Изменённые файлы: app/Services/CommentService.php, app/Http/Controllers/Comments/CommentsController.php, app/Http/Requests/Comments/{StoreCommentRequest,UpdateCommentRequest}.php, resources/js/pages/Comments/CommentList.vue, lang/ru/comments.php, routes/web.php, tests/Feature/Comments/T32CommentServiceTest.php
+- Тесты: php artisan test --filter=T32CommentServiceTest — pass (8 тестов); php artisan test — pass (63 теста, 673 проверки); npm run build — успешно
+- Блокеры и решения: Добавлен lang/ru/comments.php (файл вне списка задачи) для русской локализации компонента.
+

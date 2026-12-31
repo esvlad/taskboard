@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Comments\CommentsController;
 use App\Http\Controllers\Files\FileController;
 use App\Http\Controllers\Profile\ProfileController;
 use App\Http\Controllers\Users\UsersController;
@@ -27,4 +28,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/users/{user}/status', [UsersController::class, 'updateStatus'])->name('users.status.update');
 
     Route::post('/files', [FileController::class, 'store'])->name('files.store');
+
+    Route::post('/comments', [CommentsController::class, 'store'])->name('comments.store');
+    Route::put('/comments/{comment}', [CommentsController::class, 'update'])->name('comments.update');
+    Route::delete('/comments/{comment}', [CommentsController::class, 'destroy'])->name('comments.destroy');
 });
