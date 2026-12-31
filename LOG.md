@@ -43,3 +43,10 @@
 - Изменённые файлы: routes/web.php, app/Http/Controllers/Profile/ProfileController.php, app/Http/Requests/Profile/{UpdateProfileRequest,UpdateLoginRequest,UpdatePasswordRequest}.php, resources/js/pages/Profile/Edit.vue, lang/ru/profile.php, tests/Feature/Profile/T12ProfileTest.php
 - Тесты: php artisan test --filter=T12ProfileTest — pass (9 тестов); php artisan test — pass (35 тестов); npm run build — успешно
 - Блокеры и решения: Смена логина на свой текущий не требует пароля; при смене на другой логин требуется current_password.
+
+## [2026-12-31 03:25 UTC] TASK-T1.3 — Управление пользователями
+- Статус: done
+- Сделано: Добавлен middleware UpdateLastSeen (обновляет last_seen_at, выводит заблокированного пользователя из сессии с редиректом на login) и зарегистрирован в web-группе bootstrap/app.php. Созданы раздел Users: таблица с ФИО, логином, контактом, ролью, статусом, датами, онлайн-точкой; создание пользователя админом; блокировка/активация; предварительная UserPolicy (супер-админа не редактирует никто, admin/manager — по иерархии).
+- Изменённые файлы: app/Http/Middleware/UpdateLastSeen.php, app/Policies/UserPolicy.php, app/Http/Controllers/Users/UsersController.php, app/Http/Requests/Users/{CreateUserRequest,UpdateUserStatusRequest}.php, resources/js/pages/Users/Index.vue, lang/ru/users.php, routes/web.php, bootstrap/app.php, tests/Feature/Users/T13UsersTest.php
+- Тесты: php artisan test --filter=T13UsersTest — pass (6 тестов); php artisan test — pass (41 тест); npm run build — успешно
+- Блокеры и решения: Регистрация middleware выполнена в bootstrap/app.php (в Laravel 13 нет app/Http/Kernel.php); при блокировке сбрасывается remember_token.

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Profile\ProfileController;
+use App\Http\Controllers\Users\UsersController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -19,4 +20,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/login', [ProfileController::class, 'updateLogin'])->name('profile.login.update');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+
+    Route::get('/users', [UsersController::class, 'index'])->name('users.index');
+    Route::post('/users', [UsersController::class, 'store'])->name('users.store');
+    Route::patch('/users/{user}/status', [UsersController::class, 'updateStatus'])->name('users.status.update');
 });
