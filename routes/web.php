@@ -3,6 +3,7 @@
 use App\Http\Controllers\Comments\CommentsController;
 use App\Http\Controllers\Files\FileController;
 use App\Http\Controllers\Profile\ProfileController;
+use App\Http\Controllers\Projects\Files\ProjectFilesController;
 use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Users\UsersController;
 use Illuminate\Support\Facades\Route;
@@ -41,4 +42,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
     Route::post('/projects/{project}/participants', [ProjectController::class, 'addParticipant'])->name('projects.participants.store');
     Route::delete('/projects/{project}/participants/{user}', [ProjectController::class, 'removeParticipant'])->name('projects.participants.destroy');
+
+    Route::get('/projects/{project}/files', [ProjectFilesController::class, 'index'])->name('projects.files.index');
+    Route::post('/projects/{project}/files/folders', [ProjectFilesController::class, 'storeFolder'])->name('projects.files.folders.store');
+    Route::put('/projects/{project}/files/folders/{folder}', [ProjectFilesController::class, 'updateFolder'])->name('projects.files.folders.update');
+    Route::put('/projects/{project}/files/folders/{folder}/permissions', [ProjectFilesController::class, 'updateFolderPermissions'])->name('projects.files.folders.permissions.update');
+    Route::post('/projects/{project}/files/upload', [ProjectFilesController::class, 'upload'])->name('projects.files.upload');
+    Route::post('/projects/{project}/files/{file}/deletion-request', [ProjectFilesController::class, 'storeDeletionRequest'])->name('projects.files.deletion-requests.store');
+    Route::patch('/projects/{project}/files/deletion-requests/{deletionRequest}', [ProjectFilesController::class, 'updateDeletionRequest'])->name('projects.files.deletion-requests.update');
+    Route::delete('/projects/{project}/files/{file}', [ProjectFilesController::class, 'destroyFile'])->name('projects.files.files.destroy');
 });

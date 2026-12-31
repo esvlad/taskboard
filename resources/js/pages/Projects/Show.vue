@@ -39,6 +39,7 @@ const props = defineProps<{
     available_users: AvailableUser[];
     can_edit: boolean;
     can_manage_participants: boolean;
+    can_view_files: boolean;
 }>();
 
 const { __ } = useTranslations();
@@ -116,10 +117,10 @@ const removeParticipant = (participant: Participant): void => {
                     {{ __('projects.tab_boards') }}
                 </button>
                 <button
+                    v-if="can_view_files"
                     type="button"
-                    class="border-b-2 px-3 py-2 text-[13px]"
-                    :class="activeTab === 'files' ? 'border-neutral-900 font-medium text-neutral-900' : 'border-transparent text-neutral-500'"
-                    @click="activeTab = 'files'"
+                    class="border-b-2 border-transparent px-3 py-2 text-[13px] text-neutral-500"
+                    @click="router.visit(`/projects/${project.id}/files`)"
                 >
                     {{ __('projects.tab_files') }}
                 </button>

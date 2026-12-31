@@ -125,6 +125,7 @@ class ProjectController extends Controller
             'available_users' => $availableUsers,
             'can_edit' => $actor->can('update', $project),
             'can_manage_participants' => Gate::forUser($actor)->allows('manageParticipants', $project),
+            'can_view_files' => Gate::forUser($actor)->allows('viewAny', [Folder::class, $project]),
         ]);
     }
 

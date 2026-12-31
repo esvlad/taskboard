@@ -79,3 +79,10 @@
 - Тесты: php artisan test --filter=T41ProjectsTest — pass (7 тестов, 104 проверки); php artisan test — pass (70 тестов, 777 проверок); npm run build — успешно
 - Блокеры и решения: Добавлен lang/ru/projects.php (вне списка задачи) для русской локализации; участники управляются по UserRole::canManage (совпадает с контрактом иерархии).
 
+## [2026-12-31 05:35 UTC] TASK-T4.2 — Файлы проекта: папки, права, заявки
+- Статус: done
+- Сделано: Добавлена FolderPolicy (наблюдателю раздел скрыт, создание/переименование/права — super_admin/admin, загрузка — по folder_permissions, заявки — не наблюдателю, обработка/удаление — manager+). Реализован ProjectFilesController (страница файлов, создание/переименование папок, управление правами, загрузка через FileService, заявки на удаление, approve/reject с decided_by/decided_at и архивированием файла при approve, прямое удаление в архив). Созданы запросы, маршруты projects.files.*, Vue-страница Projects/Files/Index; вкладка «Файлы» скрыта для наблюдателя (Show.vue + prop can_view_files).
+- Изменённые файлы: app/Policies/FolderPolicy.php, app/Http/Controllers/Projects/Files/ProjectFilesController.php, app/Http/Requests/Projects/Files/*.php (7 файлов), resources/js/pages/Projects/Files/Index.vue, resources/js/pages/Projects/Show.vue, app/Http/Controllers/Projects/ProjectController.php, lang/ru/files.php, routes/web.php, tests/Feature/Projects/FilesTest.php
+- Тесты: php artisan test --filter=FilesTest — pass (6 тестов, 87 проверок); php artisan test — pass (76 тестов, 864 проверки); npm run build — успешно
+- Блокеры и решения: Файл при approve заявки помечается is_archived=true и мягко удаляется (deleted_at); архивный UI/восстановление — в T4.3. Изменены ProjectController и Show.vue для передачи/скрытия вкладки файлов наблюдателю; добавлен lang/ru/files.php.
+

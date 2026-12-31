@@ -236,7 +236,7 @@ show.head = (args: { project: number | { id: number } } | [project: number | { i
     show.form = showForm
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::update
- * @see app/Http/Controllers/Projects/ProjectController.php:131
+ * @see app/Http/Controllers/Projects/ProjectController.php:132
  * @route '/projects/{project}'
  */
 export const update = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -251,7 +251,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::update
- * @see app/Http/Controllers/Projects/ProjectController.php:131
+ * @see app/Http/Controllers/Projects/ProjectController.php:132
  * @route '/projects/{project}'
  */
 update.url = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -284,7 +284,7 @@ update.url = (args: { project: number | { id: number } } | [project: number | { 
 
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::update
- * @see app/Http/Controllers/Projects/ProjectController.php:131
+ * @see app/Http/Controllers/Projects/ProjectController.php:132
  * @route '/projects/{project}'
  */
 update.put = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -294,7 +294,7 @@ update.put = (args: { project: number | { id: number } } | [project: number | { 
 
     /**
 * @see \App\Http\Controllers\Projects\ProjectController::update
- * @see app/Http/Controllers/Projects/ProjectController.php:131
+ * @see app/Http/Controllers/Projects/ProjectController.php:132
  * @route '/projects/{project}'
  */
     const updateForm = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -309,7 +309,7 @@ update.put = (args: { project: number | { id: number } } | [project: number | { 
 
             /**
 * @see \App\Http\Controllers\Projects\ProjectController::update
- * @see app/Http/Controllers/Projects/ProjectController.php:131
+ * @see app/Http/Controllers/Projects/ProjectController.php:132
  * @route '/projects/{project}'
  */
         updateForm.put = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -325,7 +325,7 @@ update.put = (args: { project: number | { id: number } } | [project: number | { 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::destroy
- * @see app/Http/Controllers/Projects/ProjectController.php:145
+ * @see app/Http/Controllers/Projects/ProjectController.php:146
  * @route '/projects/{project}'
  */
 export const destroy = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -340,7 +340,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::destroy
- * @see app/Http/Controllers/Projects/ProjectController.php:145
+ * @see app/Http/Controllers/Projects/ProjectController.php:146
  * @route '/projects/{project}'
  */
 destroy.url = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -373,7 +373,7 @@ destroy.url = (args: { project: number | { id: number } } | [project: number | {
 
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::destroy
- * @see app/Http/Controllers/Projects/ProjectController.php:145
+ * @see app/Http/Controllers/Projects/ProjectController.php:146
  * @route '/projects/{project}'
  */
 destroy.delete = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -383,7 +383,7 @@ destroy.delete = (args: { project: number | { id: number } } | [project: number 
 
     /**
 * @see \App\Http\Controllers\Projects\ProjectController::destroy
- * @see app/Http/Controllers/Projects/ProjectController.php:145
+ * @see app/Http/Controllers/Projects/ProjectController.php:146
  * @route '/projects/{project}'
  */
     const destroyForm = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -398,7 +398,7 @@ destroy.delete = (args: { project: number | { id: number } } | [project: number 
 
             /**
 * @see \App\Http\Controllers\Projects\ProjectController::destroy
- * @see app/Http/Controllers/Projects/ProjectController.php:145
+ * @see app/Http/Controllers/Projects/ProjectController.php:146
  * @route '/projects/{project}'
  */
         destroyForm.delete = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -414,7 +414,7 @@ destroy.delete = (args: { project: number | { id: number } } | [project: number 
     destroy.form = destroyForm
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::addParticipant
- * @see app/Http/Controllers/Projects/ProjectController.php:156
+ * @see app/Http/Controllers/Projects/ProjectController.php:157
  * @route '/projects/{project}/participants'
  */
 export const addParticipant = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -429,7 +429,7 @@ addParticipant.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::addParticipant
- * @see app/Http/Controllers/Projects/ProjectController.php:156
+ * @see app/Http/Controllers/Projects/ProjectController.php:157
  * @route '/projects/{project}/participants'
  */
 addParticipant.url = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -462,7 +462,7 @@ addParticipant.url = (args: { project: number | { id: number } } | [project: num
 
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::addParticipant
- * @see app/Http/Controllers/Projects/ProjectController.php:156
+ * @see app/Http/Controllers/Projects/ProjectController.php:157
  * @route '/projects/{project}/participants'
  */
 addParticipant.post = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -472,7 +472,7 @@ addParticipant.post = (args: { project: number | { id: number } } | [project: nu
 
     /**
 * @see \App\Http\Controllers\Projects\ProjectController::addParticipant
- * @see app/Http/Controllers/Projects/ProjectController.php:156
+ * @see app/Http/Controllers/Projects/ProjectController.php:157
  * @route '/projects/{project}/participants'
  */
     const addParticipantForm = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -482,7 +482,7 @@ addParticipant.post = (args: { project: number | { id: number } } | [project: nu
 
             /**
 * @see \App\Http\Controllers\Projects\ProjectController::addParticipant
- * @see app/Http/Controllers/Projects/ProjectController.php:156
+ * @see app/Http/Controllers/Projects/ProjectController.php:157
  * @route '/projects/{project}/participants'
  */
         addParticipantForm.post = (args: { project: number | { id: number } } | [project: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -493,7 +493,7 @@ addParticipant.post = (args: { project: number | { id: number } } | [project: nu
     addParticipant.form = addParticipantForm
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::removeParticipant
- * @see app/Http/Controllers/Projects/ProjectController.php:167
+ * @see app/Http/Controllers/Projects/ProjectController.php:168
  * @route '/projects/{project}/participants/{user}'
  */
 export const removeParticipant = (args: { project: number | { id: number }, user: number | { id: number } } | [project: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -508,7 +508,7 @@ removeParticipant.definition = {
 
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::removeParticipant
- * @see app/Http/Controllers/Projects/ProjectController.php:167
+ * @see app/Http/Controllers/Projects/ProjectController.php:168
  * @route '/projects/{project}/participants/{user}'
  */
 removeParticipant.url = (args: { project: number | { id: number }, user: number | { id: number } } | [project: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions) => {
@@ -538,7 +538,7 @@ removeParticipant.url = (args: { project: number | { id: number }, user: number 
 
 /**
 * @see \App\Http\Controllers\Projects\ProjectController::removeParticipant
- * @see app/Http/Controllers/Projects/ProjectController.php:167
+ * @see app/Http/Controllers/Projects/ProjectController.php:168
  * @route '/projects/{project}/participants/{user}'
  */
 removeParticipant.delete = (args: { project: number | { id: number }, user: number | { id: number } } | [project: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -548,7 +548,7 @@ removeParticipant.delete = (args: { project: number | { id: number }, user: numb
 
     /**
 * @see \App\Http\Controllers\Projects\ProjectController::removeParticipant
- * @see app/Http/Controllers/Projects/ProjectController.php:167
+ * @see app/Http/Controllers/Projects/ProjectController.php:168
  * @route '/projects/{project}/participants/{user}'
  */
     const removeParticipantForm = (args: { project: number | { id: number }, user: number | { id: number } } | [project: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -563,7 +563,7 @@ removeParticipant.delete = (args: { project: number | { id: number }, user: numb
 
             /**
 * @see \App\Http\Controllers\Projects\ProjectController::removeParticipant
- * @see app/Http/Controllers/Projects/ProjectController.php:167
+ * @see app/Http/Controllers/Projects/ProjectController.php:168
  * @route '/projects/{project}/participants/{user}'
  */
         removeParticipantForm.delete = (args: { project: number | { id: number }, user: number | { id: number } } | [project: number | { id: number }, user: number | { id: number } ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
